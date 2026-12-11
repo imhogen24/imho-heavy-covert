@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { FactoryIcon } from "@phosphor-icons/react/dist/ssr/Factory";
 import { CustomEngineeringForm } from "../../_components/modules/custom-engineering/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Custom Engineering & Factory Solutions",
+};
 
 const CustomEngineeringPage = () => {
   return (

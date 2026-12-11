@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SectionSeparator } from "@/components/ui/section-separator";
 import { Hero } from "./_components/modules/hero/hero";
 import { Framing } from "./_components/modules/framing/framing";
@@ -7,6 +8,10 @@ import { IndustrialEquipment } from "./_components/modules/industrial-equipment/
 import { RdPipeline } from "./_components/modules/rd-pipeline/rd-pipeline";
 import { EngineeringDiscipline } from "./_components/modules/engineering-discipline/engineering-discipline";
 import { Impact } from "./_components/modules/impact/impact";
+
+export const metadata: Metadata = {
+  title: "Technologies & Industrial Support",
+};
 
 export default function TechnologiesAndIndustrialSupportPage() {
   return (

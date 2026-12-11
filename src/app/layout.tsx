@@ -31,8 +31,9 @@ const machina = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.imhogen.com"),
   title: {
-    default: siteConfig.name,
-    template: "",
+    // The homepage sets no title of its own, so it shows the full name.
+    default: `${siteConfig.name} — Innovate, Make & Have Ours`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
