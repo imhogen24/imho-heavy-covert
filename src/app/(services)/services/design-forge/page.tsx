@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { HammerIcon } from "@phosphor-icons/react/dist/ssr/Hammer";
 import { DesignForgeForm } from "../../_components/modules/design-forge/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Join the Design Forge Community",
+};
 
 const DesignForgePage = () => {
   return (

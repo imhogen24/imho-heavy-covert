@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { HandCoinsIcon } from "@phosphor-icons/react/dist/ssr/HandCoins";
 import { CohortSponsorshipForm } from "../../_components/modules/cohort-sponsorship/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Sponsor an Engineering Capability Cohort",
+};
 
 const CohortSponsorshipPage = () => {
   return (

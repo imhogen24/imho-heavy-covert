@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { BlueprintIcon } from "@phosphor-icons/react/dist/ssr/Blueprint";
 import { DraftingDigitizationForm } from "../../_components/modules/drafting-digitization/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Engineering Drafting & Digitization",
+};
 
 const DraftingDigitizationPage = () => {
   return (
