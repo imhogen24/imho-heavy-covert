@@ -14,10 +14,6 @@ import { CohortSponsorshipFormEmail } from "../components/emails/cohort-sponsors
 import { CohortSponsorshipConfirmationEmail } from "../components/emails/cohort-sponsorship/sponsorship-confirmation";
 import { DesignForgeFormEmail } from "../components/emails/design-forge/design-forge-template";
 import { DesignForgeConfirmationEmail } from "../components/emails/design-forge/design-forge-confirmation";
-import { CustomEngineeringFormEmail } from "../components/emails/custom-engineering/tier1-template";
-import { CustomEngineeringConfirmationEmail } from "../components/emails/custom-engineering/tier1-confirmation";
-import { DraftingDigitizationFormEmail } from "../components/emails/drafting-digitization/tier3-template";
-import { DraftingDigitizationConfirmationEmail } from "../components/emails/drafting-digitization/tier3-confirmation";
 
 import { db } from "@/lib/db";
 
@@ -31,6 +27,7 @@ import {
   designForgeSubmissions,
   customEngineeringSubmissions,
   draftingDigitizationSubmissions,
+  rdProjectSubmissions,
 } from "@/lib/db/schema";
 
 import { eq, sql } from "drizzle-orm";
@@ -42,8 +39,8 @@ import type { AcademySupportFormData } from "@/lib/schemas/academy-support/z";
 import type { CapabilityAssessmentFormData } from "@/lib/schemas/capability-assessment/z";
 import type { CohortSponsorshipFormData } from "@/lib/schemas/cohort-sponsorship/z";
 import type { DesignForgeFormData } from "@/lib/schemas/design-forge/z";
-import type { CustomEngineeringFormData } from "@/lib/schemas/custom-engineering/z";
-import type { DraftingDigitizationFormData } from "@/lib/schemas/drafting-digitization/z";
+import type { RdProjectFormData } from "@/lib/schemas/rd-project/z";
+import { rdProjectEmails } from "@/lib/notifications/rd-project";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -111,7 +108,8 @@ export type AnySubmissionTable =
   | typeof designForgeSubmissions
   | typeof customEngineeringSubmissions
   | typeof capabilityAssessmentSubmissions
-  | typeof imhogenPartnershipSubmissions;
+  | typeof imhogenPartnershipSubmissions
+  | typeof rdProjectSubmissions;
 
 export const processNotification = (
   table: AnySubmissionTable,
@@ -505,111 +503,41 @@ export const DesignForgeFormAction = async ({
   }
 };
 
-// TIER 1 — CUSTOM ENGINEERING & FACTORY SOLUTIONS FORM
-export const CustomEngineeringFormAction = async ({
+// UNIFIED RD & BP PROJECT INTAKE (/start-project)
+export const RdProjectFormAction = async ({
   data,
   requestId,
   submissionKey,
-}: Submission<CustomEngineeringFormData>): Promise<void> => {
+}: Submission<RdProjectFormData>): Promise<void> => {
   const inserted = await db
-    .insert(customEngineeringSubmissions)
+    .insert(rdProjectSubmissions)
     .values({
-      organizationName: data.organizationName,
-      contactPerson: data.contactPerson,
-      email: data.email,
-      phoneNumber: data.phoneNumber,
-      siteLocation: data.siteLocation,
-      projectScope: data.projectScope,
+      clientOrgName: data.clientOrgName,
+      clientContactTitle: data.clientContactTitle,
+      clientEmail: data.clientEmail,
+      clientPhone: data.clientPhone,
+      projectSiteLocation: data.projectSiteLocation,
       projectTitle: data.projectTitle,
-      primaryObjective: data.primaryObjective,
-      materialInputs: data.materialInputs,
-      energyAndInformationInputs: data.energyAndInformationInputs,
-      transformation: data.transformation,
-      outputs: data.outputs,
-      byProducts: orNull(data.byProducts),
-      humanSystem: orNull(data.humanSystem),
-      activeEnvironment: orNull(data.activeEnvironment),
-      budgetExpectations: orNull(data.budgetExpectations),
+      projectObjective: data.projectObjective,
+      budgetRange: orNull(data.budgetRange),
       targetTimeline: orNull(data.targetTimeline),
-      fileAttachments: data.fileAttachments,
-      // The schema only accepts a submission whose disclaimer is ticked.
+      entryStartingPoint: orNull(data.entryStartingPoint),
+      relatedServiceIds: data.relatedServiceIds,
+      workflowSequenceMode: orNull(data.workflowSequenceMode),
+      serviceDetails: data.serviceDetails,
+      flags: data.flags,
+      projectAttachments: data.projectAttachments,
+      // The schema only accepts a submission whose terms box is ticked.
       termsAcceptedAt: new Date(),
       requestId,
       submissionKey,
     })
-    .onConflictDoNothing({ target: customEngineeringSubmissions.submissionKey })
-    .returning({ requestId: customEngineeringSubmissions.requestId });
+    .onConflictDoNothing({ target: rdProjectSubmissions.submissionKey })
+    .returning();
 
-  if (inserted.length > 0) {
-    notify(customEngineeringSubmissions, requestId, {
-      admin: {
-        from: `Tier 1 Intake <imhogen@admin.imhogen.com>`,
-        to: ["imhogen22@gmail.com"],
-        subject: `New Tier 1 Custom Engineering Intake from ${data.organizationName}`,
-        react: CustomEngineeringFormEmail({ ...data, requestId }),
-      },
-      confirmation: {
-        from: `Confirmation <imhogen@admin.imhogen.com>`,
-        to: [data.email],
-        subject: `Master Intake Received — IMHOGEN Tier 1`,
-        react: CustomEngineeringConfirmationEmail({
-          organizationName: data.organizationName,
-          contactPerson: data.contactPerson,
-          projectTitle: data.projectTitle,
-        }),
-      },
-    });
-  }
-};
+  const [row] = inserted;
 
-// TIER 3 — ENGINEERING DRAFTING & DIGITIZATION FORM
-export const DraftingDigitizationFormAction = async ({
-  data,
-  requestId,
-  submissionKey,
-}: Submission<DraftingDigitizationFormData>): Promise<void> => {
-  const inserted = await db
-    .insert(draftingDigitizationSubmissions)
-    .values({
-      organizationName: data.organizationName,
-      contactPerson: data.contactPerson,
-      email: data.email,
-      phoneNumber: data.phoneNumber,
-      siteLocation: data.siteLocation,
-      inputMaterialType: data.inputMaterialType,
-      assetCondition: data.assetCondition,
-      draftingServices: data.draftingServices,
-      endGoal: data.endGoal,
-      draftingStandard: data.draftingStandard,
-      outputFormats: data.outputFormats,
-      fileAttachments: data.fileAttachments,
-      // The schema only accepts a submission whose disclaimer is ticked.
-      termsAcceptedAt: new Date(),
-      requestId,
-      submissionKey,
-    })
-    .onConflictDoNothing({
-      target: draftingDigitizationSubmissions.submissionKey,
-    })
-    .returning({ requestId: draftingDigitizationSubmissions.requestId });
-
-  if (inserted.length > 0) {
-    notify(draftingDigitizationSubmissions, requestId, {
-      admin: {
-        from: `Tier 3 Intake <imhogen@admin.imhogen.com>`,
-        to: ["imhogen22@gmail.com"],
-        subject: `New Tier 3 Drafting Intake from ${data.organizationName}`,
-        react: DraftingDigitizationFormEmail({ ...data, requestId }),
-      },
-      confirmation: {
-        from: `Confirmation <imhogen@admin.imhogen.com>`,
-        to: [data.email],
-        subject: `Green Lane Request Received — IMHOGEN Tier 3`,
-        react: DraftingDigitizationConfirmationEmail({
-          organizationName: data.organizationName,
-          contactPerson: data.contactPerson,
-        }),
-      },
-    });
+  if (row) {
+    notify(rdProjectSubmissions, requestId, rdProjectEmails(row));
   }
 };

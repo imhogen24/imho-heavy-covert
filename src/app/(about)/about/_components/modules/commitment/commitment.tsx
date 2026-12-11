@@ -53,7 +53,7 @@ export function Commitment({ className }: { className?: string }) {
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
-            href="/services/custom-engineering"
+            href="/start-project"
             className="inline-flex items-center justify-center rounded-md bg-white text-black hover:bg-white/85 transition-colors text-sm font-medium p-[14px] h-[42px] md:h-[48px]"
           >
             Start a Project

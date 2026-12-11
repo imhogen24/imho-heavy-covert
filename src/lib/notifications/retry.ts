@@ -18,6 +18,7 @@ import {
   customEngineeringSubmissions,
   designForgeSubmissions,
   draftingDigitizationSubmissions,
+  rdProjectSubmissions,
   imhogenAcademySubmissions,
   imhogenPartnershipSubmissions,
 } from "../db/schema";
@@ -48,6 +49,7 @@ import CustomEngineeringFormEmail from "@/components/emails/custom-engineering/t
 
 import DraftingDigitizationConfirmationEmail from "@/components/emails/drafting-digitization/tier3-confirmation";
 import DraftingDigitizationFormEmail from "@/components/emails/drafting-digitization/tier3-template";
+import { rdProjectEmails } from "@/lib/notifications/rd-project";
 
 type EmailPayload = Parameters<Resend["emails"]["send"]>[0];
 
@@ -239,6 +241,8 @@ export async function retrySubmission(table: AnySubmissionTable, row: any) {
         }),
       },
     };
+  } else if (table === rdProjectSubmissions) {
+    emails = rdProjectEmails(row);
   }
 
   //send email for each submission type

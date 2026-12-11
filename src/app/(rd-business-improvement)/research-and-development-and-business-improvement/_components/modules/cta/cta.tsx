@@ -82,9 +82,7 @@ export function Cta({ className }: { className?: string }) {
         </div>
 
         <Button asChild variant="primary" size="standard" className="w-fit">
-          <Link href="/services/custom-engineering">
-            Initiate a Project Request Now
-          </Link>
+          <Link href="/start-project">Initiate a Project Request Now</Link>
         </Button>
       </div>
     </section>
