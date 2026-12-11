@@ -2,32 +2,59 @@ import type { NavItemChildren } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { NavContentCard, contentHeadingClassName } from "./shared";
 
-const widthByColumns = {
-  2: "w-[520px]",
-  3: "w-[760px]",
-} as const;
+/**
+ * Bento placements on a 3-column grid, keyed by card count, so no count
+ * leaves an empty cell. The first card is the feature tile.
+ */
+const BENTO_LAYOUTS = new Map<number, string[]>([
+  [1, ["col-span-3"]],
+  [2, ["col-span-2", ""]],
+  [3, ["", "", ""]],
+  [4, ["col-span-2", "", "", "col-span-2"]],
+  [5, ["row-span-2", "", "", "", ""]],
+  [6, ["", "", "", "", "", ""]],
+]);
+
+/** Fallback for counts without a layout: plain rows, last row stretched. */
+function placement(count: number, idx: number) {
+  const layout = BENTO_LAYOUTS.get(count);
+
+  if (layout) return layout[idx];
+
+  const remainder = count % 3;
+
+  if (remainder === 1 && idx === count - 1) return "col-span-3";
+
+  if (remainder === 2 && idx === count - 2) return "col-span-2";
+
+  return "";
+}
 
 export function NavDropdownPanel({
   heading,
   items,
-  columns = 2,
 }: {
   heading: string;
   items: NavItemChildren;
-  columns?: 2 | 3;
 }) {
+  const count = items.length;
+
   return (
-    <div className={cn("p-4", widthByColumns[columns])}>
+    <div className="w-[760px] p-4">
       <p className={cn(contentHeadingClassName, "mb-3 ml-1")}>{heading}</p>
-      <div
-        className={cn(
-          "grid gap-3",
-          columns === 3 ? "grid-cols-3" : "grid-cols-2",
-        )}
-      >
-        {items.map((item) => (
-          <NavContentCard key={item.title} {...item} />
-        ))}
+      <div className="grid grid-cols-3 auto-rows-fr gap-3">
+        {items.map((item, idx) => {
+          const span = placement(count, idx);
+
+          return (
+            <NavContentCard
+              key={item.title}
+              {...item}
+              className={span}
+              featured={idx === 0 && span !== ""}
+            />
+          );
+        })}
       </div>
     </div>
   );

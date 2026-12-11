@@ -32,7 +32,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Our service offerings"
         items={SERVICES_LINKS}
-        columns={3}
       />
     ),
     childItems: SERVICES_LINKS,
@@ -44,7 +43,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Access to core engineering engines"
         items={DIVISIONS_LINKS}
-        columns={3}
       />
     ),
     childItems: DIVISIONS_LINKS,
@@ -61,7 +59,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="For capability development"
         items={ACADEMY_LINKS}
-        columns={3}
       />
     ),
     childItems: ACADEMY_LINKS,
@@ -73,7 +70,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Institutional trust & cooperation"
         items={COMPANY_LINKS}
-        columns={3}
       />
     ),
     childItems: COMPANY_LINKS,
@@ -85,7 +81,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Operational layer accounts"
         items={PORTALS_LINKS}
-        columns={3}
       />
     ),
     childItems: PORTALS_LINKS,
