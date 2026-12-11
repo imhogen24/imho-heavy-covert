@@ -95,10 +95,7 @@ export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
               asChild
               className="w-full text-white rounded-xl"
             >
-              <Link
-                href="/services/custom-engineering"
-                onClick={handleLinkClick}
-              >
+              <Link href="/start-project" onClick={handleLinkClick}>
                 Start a Project
               </Link>
             </Button>

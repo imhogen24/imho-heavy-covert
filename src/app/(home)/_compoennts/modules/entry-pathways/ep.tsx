@@ -37,7 +37,7 @@ const PATHWAYS: Record<TabId, Pathway> = {
     ],
     cta: {
       label: "Start a Project",
-      href: "/services/custom-engineering",
+      href: "/start-project",
       Icon: KanbanIcon,
     },
   },

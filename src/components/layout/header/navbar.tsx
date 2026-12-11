@@ -36,7 +36,7 @@ export const navItems: MegaNavItem[] = [
       />
     ),
     childItems: SERVICES_LINKS,
-    segments: ["/services"],
+    segments: ["/services", "/start-project"],
   },
   {
     name: "Divisions",
@@ -194,7 +194,7 @@ export const Navbar = () => {
               variant="default"
               className="h-[42px] w-auto px-5 text-white"
             >
-              <Link href="/services/custom-engineering">Start a Project</Link>
+              <Link href="/start-project">Start a Project</Link>
             </Button>
           </div>
 

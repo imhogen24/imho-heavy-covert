@@ -9,7 +9,6 @@ import {
   SunIcon,
   XIcon,
 } from "./icons";
-import { BlueprintIcon } from "@phosphor-icons/react/dist/ssr/Blueprint";
 import { BookOpenIcon } from "@phosphor-icons/react/dist/ssr/BookOpen";
 import { BookOpenTextIcon } from "@phosphor-icons/react/dist/ssr/BookOpenText";
 import { BuildingsIcon } from "@phosphor-icons/react/dist/ssr/Buildings";
@@ -40,16 +39,11 @@ import {
 export const SERVICE_ROUTES: ServiceRouteProps[] = [
   {
     idx: 1,
-    label: "Custom Engineering",
-    href: "/services/custom-engineering",
+    label: "Engineering Project Intake",
+    href: "/start-project",
   },
   {
     idx: 2,
-    label: "Drafting & Digitization",
-    href: "/services/drafting-digitization",
-  },
-  {
-    idx: 3,
     label: "IMHO GEN Academy",
     href: "/services/imho-gen-academy",
   },
@@ -111,7 +105,7 @@ export const WORK_WITH_US: WorkWithUsProps[] = [
     footer:
       "Improve efficiency, safety, reduce cost, overall output and quality",
     cta: "Start an Intake",
-    route: "/services/custom-engineering",
+    route: "/start-project?service=S02,S03",
   },
   {
     idx: 1,
@@ -120,7 +114,7 @@ export const WORK_WITH_US: WorkWithUsProps[] = [
     description:
       "Rely on our drafting team to document your designs through detailed models, engineering drawings, and 3D renderings. Bring us a physical part, legacy 2D drawings, hand sketches, or existing 3D models — for manufacturing, patent filings, presentations, marketing, user manuals, or academic publications.",
     cta: "Start Documentation",
-    route: "/services/drafting-digitization",
+    route: "/start-project?service=S07",
   },
 ];
 
@@ -396,14 +390,10 @@ export const SDG_GOALS: SdgProps[] = [
  */
 const SERVICE_DETAILS = new Map(
   Object.entries({
-    "/services/custom-engineering": {
+    "/start-project": {
       description:
-        "Master intake for custom product design and factory/process systems.",
+        "One form for all 8 engineering services, single or combined.",
       icon: FactoryIcon,
-    },
-    "/services/drafting-digitization": {
-      description: "CAD models, fabrication drawings, and 3D renderings.",
-      icon: BlueprintIcon,
     },
     "/services/imho-gen-academy": {
       description: "Engineering design capability training & development.",

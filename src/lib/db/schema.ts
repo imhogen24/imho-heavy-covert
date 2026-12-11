@@ -313,3 +313,50 @@ export const draftingDigitizationSubmissions = pgTable(
     index("drafting_digitization_submissions_created_at_idx").on(t.createdAt),
   ],
 );
+
+/**
+ * Unified RD & BP project intake (/start-project), replacing the Tier 1 and
+ * Tier 3 forms. Column names follow the sheet's ERM_Field_Mapping. The
+ * questions for each picked service live in `service_details`, keyed by
+ * service id ("S01"…"S08") and then by ERM field name.
+ */
+export const rdProjectSubmissions = pgTable(
+  "rd_project_submissions",
+  {
+    rdProjectId: primaryId("rd_project_id"),
+    clientOrgName: text("client_org_name").notNull(),
+    clientContactTitle: text("client_contact_title").notNull(),
+    clientEmail: text("client_email").notNull(),
+    clientPhone: text("client_phone").notNull(),
+    projectSiteLocation: text("project_site_location").notNull(),
+    projectTitle: text("project_title").notNull(),
+    projectObjective: text("project_objective").notNull(),
+    budgetRange: text("budget_range"),
+    targetTimeline: text("target_timeline"),
+    entryStartingPoint: text("entry_starting_point"),
+    // e.g. ["S01", "S02", "S04"]
+    relatedServiceIds: jsonb("related_service_ids").$type<string[]>().notNull(),
+    workflowSequenceMode: text("workflow_sequence_mode"),
+    serviceDetails: jsonb("service_details")
+      .$type<Record<string, Record<string, string | string[] | undefined>>>()
+      .notNull(),
+    // Routing flags for the team, e.g. "S07_REDESIGN_NEEDS_S02".
+    flags: jsonb("flags").$type<string[]>().default([]).notNull(),
+    projectAttachments: jsonb("project_attachments")
+      .$type<string[]>()
+      .default([])
+      .notNull(),
+    // When the submitter accepted the terms of agreement.
+    termsAcceptedAt: timestamp("terms_accepted_at", {
+      withTimezone: true,
+    }).notNull(),
+    requestId: requestId(),
+    submissionKey: submissionKey(),
+    ...timestamps,
+    ...notificationTracking,
+  },
+  (t) => [
+    index("rd_project_submissions_client_email_idx").on(t.clientEmail),
+    index("rd_project_submissions_created_at_idx").on(t.createdAt),
+  ],
+);
