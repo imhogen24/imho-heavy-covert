@@ -14,12 +14,12 @@ const ADVANTAGES: Advantage[] = [
   {
     Icon: ReceiptIcon,
     title: "Fixed-Fee Engineering",
-    body: "Our design, simulation, and drafting phases (Phases 1–6) are billed as a fixed, transparent fee based on technical complexity. No hidden design costs. No scope creep.",
+    body: "Core engineering, research, design, simulation, and drafting phases (Phases 1–6 / RDBI engineering deliverables) are billed as a fixed, transparent fee based on technical complexity. No hidden design costs. No scope creep.",
   },
   {
     Icon: LockKeyIcon,
     title: "Locked Fabrication Budgets",
-    body: "We do not guess. Before a single piece of steel is cut, the CAD design is legally locked, and an exact Bill of Materials (BOM) is generated. Materials are procured strictly against this locked budget, insulating you from arbitrary shop-floor cost overruns.",
+    body: "Before a single piece of steel is cut, the CAD design is legally locked and an exact Bill of Materials (BOM) is generated. Physical fabrication, installation, and commissioning are scoped and locked separately against this approved BOM.",
   },
   {
     Icon: FlagIcon,
@@ -41,9 +41,9 @@ export function Advantage({ className }: { className?: string }) {
             Predictable Capital. Flawless Execution.
           </h2>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            CapEx investments must be mathematically predictable. Our rigorous
-            12-Phase Quality Management System (QMS) protects your cash flow
-            while ensuring uninterrupted project momentum.
+            CapEx investments must be mathematically predictable. Our 12-Phase
+            Quality Management System (QMS) protects your cash flow while
+            ensuring uninterrupted project momentum.
           </p>
         </div>
       </div>
