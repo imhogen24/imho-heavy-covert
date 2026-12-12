@@ -11,24 +11,17 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useSubmission } from "@/hooks/use-submission";
 import {
   CLIENT_FIELDS,
+  FILE_LINKS_FIELD,
   PROJECT_FIELDS,
   S04_PACKAGE_FROM_S02,
   SEQUENCE_FIELD,
   SERVICE_IDS,
   SERVICE_ORDER,
+  S07_REDESIGN_YES,
   SERVICES,
-  STARTING_POINT_FIELD,
-  serviceForStartingPoint,
   type ServiceId,
 } from "@/lib/schemas/rd-project/fields";
 import {
@@ -58,7 +51,7 @@ import {
   User,
 } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -68,14 +61,20 @@ import { StepGrid, SuccessBadge } from "../shared/success";
 import { CatalogField, type RdProjectPath } from "./field";
 import { RdProjectPreview } from "./preview";
 
-/** RD & BP content sheet, section 11: what happens after the form is sent. */
+/**
+ * RD & BP content sheet, section 11: what happens after the form is sent,
+ * with the timings Daniel confirmed on 11 Dec 2026.
+ */
 const nextSteps = [
-  "24-Hour Review: Our Lead Engineers triage your request and map it to our RDBI Scope of Work framework.",
-  "Technical Discovery: You receive a calendar invite for a focused 30-minute alignment meeting to lock in specifications and scope boundaries.",
+  "Project Review: Our Lead Engineers triage your request and map it to our RDBI Scope of Work framework within 3 business days.",
+  "Technical Discovery: You receive a discovery meeting invite with suggested dates and times, for a focused 45–60 minute meeting to lock in specifications and scope boundaries.",
 ];
 
 const S04_PACKAGE_PATH =
   "serviceDetails.S04.s04_product_pkg_status" satisfies RdProjectPath;
+
+const S07_REDESIGN_PATH =
+  "serviceDetails.S07.s07_redesign_flag" satisfies RdProjectPath;
 
 /** Every service's answers start empty, so ticking one shows blank fields. */
 // SAFETY: built by mapping over SERVICE_IDS and each service's catalogue
@@ -120,11 +119,11 @@ export const RdProjectForm = ({
       projectObjective: "",
       budgetRange: "",
       targetTimeline: "",
-      entryStartingPoint: "",
       relatedServiceIds: initialServices,
       workflowSequenceMode: "",
       serviceDetails,
       projectAttachments: [],
+      projectFileLinks: "",
       termsAccepted: false,
     },
   });
@@ -134,9 +133,11 @@ export const RdProjectForm = ({
     name: "relatedServiceIds",
   });
 
-  // The service the F-10 helper ticked, so picking a different starting
-  // point can untick it again. Boxes the client ticked are never touched.
-  const autoTicked = useRef<ServiceId | null>(null);
+  const redesign = useWatch({ control: form.control, name: S07_REDESIGN_PATH });
+
+  // Whether S02 is ticked because of F-43, so a "No" can untick it again.
+  // An S02 the client ticked themselves is never touched.
+  const s02FromRedesign = useRef(false);
 
   const [pending, setPending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -170,7 +171,7 @@ export const RdProjectForm = ({
   const toggleService = (id: ServiceId, checked: boolean) => {
     const current = form.getValues("relatedServiceIds");
 
-    if (!checked && autoTicked.current === id) autoTicked.current = null;
+    if (!checked && id === "S02") s02FromRedesign.current = false;
 
     setServices(
       checked
@@ -179,28 +180,25 @@ export const RdProjectForm = ({
     );
   };
 
-  /** F-10: tick the service that matches the chosen starting point. */
-  const pickStartingPoint = (label: string) => {
-    form.setValue("entryStartingPoint", label, { shouldDirty: true });
+  const redesignNeeded =
+    services.includes("S07") && redesign === S07_REDESIGN_YES;
 
-    const match = serviceForStartingPoint(label);
+  // F-43: a redesign is scoped under S02, so "Yes" ticks it and "No" (or
+  // dropping S07) unticks it again if this is what ticked it.
+  useEffect(() => {
+    const current = form.getValues("relatedServiceIds");
 
-    let next = form.getValues("relatedServiceIds");
-
-    if (autoTicked.current && autoTicked.current !== match) {
-      const previous = autoTicked.current;
-
-      next = next.filter((service) => service !== previous);
-      autoTicked.current = null;
+    if (redesignNeeded && !current.includes("S02")) {
+      s02FromRedesign.current = true;
+      setServices([...current, "S02"]);
+      toast.info("S02 – Product Design & Development added for the redesign");
+    } else if (!redesignNeeded && s02FromRedesign.current) {
+      s02FromRedesign.current = false;
+      setServices(current.filter((service) => service !== "S02"));
     }
-
-    if (match && !next.includes(match)) {
-      next = [...next, match];
-      autoTicked.current = match;
-    }
-
-    setServices(next);
-  };
+    // Runs only when redesignNeeded flips; setServices reads the latest
+    // form values itself.
+  }, [redesignNeeded]);
 
   async function onSubmit(values: RdProjectFormData) {
     setPending(true);
@@ -326,40 +324,8 @@ export const RdProjectForm = ({
               >
                 See what each service covers
               </Link>
-              , or pick where you are starting from and we&apos;ll tick the
-              matching service for you.
+              .
             </p>
-
-            <FormField
-              control={form.control}
-              name="entryStartingPoint"
-              render={({ field }) => (
-                <FormItem className="flex flex-col gap-1">
-                  <FormLabel>{STARTING_POINT_FIELD.label} (Optional)</FormLabel>
-                  <FormDescription>
-                    {STARTING_POINT_FIELD.helper}
-                  </FormDescription>
-                  <Select
-                    value={field.value ?? ""}
-                    onValueChange={pickStartingPoint}
-                  >
-                    <FormControl>
-                      <SelectTrigger ref={field.ref} onBlur={field.onBlur}>
-                        <SelectValue placeholder="Select an option" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {STARTING_POINT_FIELD.options.map((option) => (
-                        <SelectItem key={option} value={option}>
-                          {option}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
 
             <FormField
               control={form.control}
@@ -558,6 +524,11 @@ export const RdProjectForm = ({
                   </FormItem>
                 );
               }}
+            />
+            <CatalogField
+              control={form.control}
+              name="projectFileLinks"
+              field={FILE_LINKS_FIELD}
             />
           </FormSection>
 

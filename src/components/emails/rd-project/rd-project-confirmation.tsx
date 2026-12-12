@@ -18,22 +18,23 @@ export interface RdProjectConfirmationProps {
   clientContactTitle: string;
   projectTitle: string;
   requestId: string;
-  /** e.g. ["S02 – Custom Product Design & Development"] */
+  /** e.g. ["S02 – Product Design & Development"] */
   services: string[];
 }
 
 /**
  * From the RD & BP content sheet, section 11 ("What Happens When You Click
- * Start"), after the submission step.
+ * Start"), after the submission step, with the timings Daniel confirmed by
+ * email on 11 Dec 2026 (review within 3 business days, 45–60 minute meeting).
  */
 const NEXT_STEPS = [
   {
-    title: "24-Hour Review",
-    body: "Our Lead Engineers triage your request and map it to our RDBI Scope of Work framework.",
+    title: "Project Review",
+    body: "Our Lead Engineers triage your request and map it to our RDBI Scope of Work framework within 3 business days.",
   },
   {
     title: "Technical Discovery",
-    body: "You receive a calendar invite for a focused 30-minute alignment meeting to lock in specifications and scope boundaries.",
+    body: "You receive a discovery meeting invite with suggested dates and times, for a focused 45–60 minute meeting to lock in specifications and scope boundaries.",
   },
 ];
 
