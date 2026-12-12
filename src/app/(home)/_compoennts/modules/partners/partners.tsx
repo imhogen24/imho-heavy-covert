@@ -138,18 +138,18 @@ function HeroLoop() {
     >
       <video
         className="size-full object-cover opacity-90 motion-reduce:hidden dark:opacity-100"
-        poster="/hero-poster.webp"
+        poster="/home/engineer-sketch-poster.webp"
         autoPlay
         muted
         loop
         playsInline
         preload="none"
       >
-        <source src="/hero.mp4" type="video/mp4" />
+        <source src="/home/engineer-sketch.mp4" type="video/mp4" />
       </video>
 
       <img
-        src="/hero-poster.webp"
+        src="/home/engineer-sketch-poster.webp"
         alt=""
         className="hidden size-full object-cover opacity-90 motion-reduce:block dark:opacity-100"
       />

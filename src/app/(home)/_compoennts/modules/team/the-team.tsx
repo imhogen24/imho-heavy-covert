@@ -27,7 +27,7 @@ const TheTeam = () => {
           </h3>
           <div className="relative w-full h-[300px]">
             <Image
-              src="/team2.png"
+              src="/home/team-meeting.png"
               alt="Team meeting"
               fill
               className="object-cover"
@@ -40,7 +40,7 @@ const TheTeam = () => {
         <div className="flex flex-col justify-around gap-6">
           <div className="relative w-full h-[300px]">
             <Image
-              src="/team1.jpg"
+              src="/home/team-innovation-hub.jpg"
               alt="Team collaboration"
               fill
               className="object-cover"

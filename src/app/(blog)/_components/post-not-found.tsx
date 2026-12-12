@@ -22,12 +22,12 @@ export const PostNotFound: React.FC = () => {
       <div>
         <div className="p-10 hidden  md:flex justify-center items-center">
           <img
-            src="/obelisk.svg"
+            src="/illustrations/obelisk.svg"
             alt="Next.js Logo"
             className="w-full h-full opacity-40 object-contain dark:hidden"
           />
           <img
-            src="/obelisk.svg"
+            src="/illustrations/obelisk.svg"
             alt="Next.js Logo"
             className="w-full opacity-10 h-full object-contain hidden dark:block"
           />

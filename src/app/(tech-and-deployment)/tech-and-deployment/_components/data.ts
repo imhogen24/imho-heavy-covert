@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
       { label: "Fabricators", profile: "fabrication" },
       { label: "Impact investors", profile: "investors" },
     ],
-    render: "/trade-tech/Mwiaa_Gear2.2.png",
+    render: "/projects/trade-tech/mwiaa-apron-model-side.png",
   },
   {
     slug: "trading-shade",

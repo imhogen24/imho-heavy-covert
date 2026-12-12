@@ -118,7 +118,7 @@ export const Navbar = () => {
           <div>
             <Link href="/">
               <Image
-                src="/logos/nav-logo.png"
+                src="/brand/logo-nav.png"
                 alt="Logo"
                 width={100}
                 height={24}

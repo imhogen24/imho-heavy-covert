@@ -16,22 +16,22 @@ const DELIVERABLES = [
   {
     icon: <FactoryIcon size={20} weight="thin" />,
     label: "Engineering systems designed and deployed",
-    image: "/poe-1.webp",
+    image: "/projects/proof-of-execution/machine-frame.webp",
   },
   {
     icon: <CompassIcon size={20} weight="thin" />,
     label: "CAD-driven industrial machinery development",
-    image: "/poe-2.webp",
+    image: "/projects/proof-of-execution/mixer-column.webp",
   },
   {
     icon: <GraduationCapIcon size={20} weight="thin" />,
     label: "Structured training producing measurable capability",
-    image: "/poe-3.webp",
+    image: "/projects/proof-of-execution/furnace-condensers.webp",
   },
   {
     icon: <ChartLineUpIcon size={20} weight="thin" />,
     label: "Early-stage industrial impact across multiple sectors",
-    image: "/poe-4.webp",
+    image: "/projects/proof-of-execution/brick-panel.webp",
   },
 ];
 
@@ -73,7 +73,7 @@ export function Poe({ className }: { className?: string }) {
       {/* Zone 1 — Header + Stats over the workshop plate */}
       <div className="relative isolate overflow-hidden border-b muted-border">
         <Image
-          src="/overlay.jpeg"
+          src="/home/workshop-team.jpg"
           alt=""
           aria-hidden
           fill

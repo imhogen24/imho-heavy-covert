@@ -19,7 +19,7 @@ const FLAGSHIPS: Flagship[] = [
     body: "Turn complex problems into robust physical realities. Starting from established requirements, we engineer bespoke industrial machinery, components, and equipment systems—covering functional design, form design, 3D parametric CAD, engineering analysis, and Bills of Materials (BOM).",
     idealFor: "Startups and enterprises needing proprietary equipment.",
     image: {
-      src: "/poe-2.webp",
+      src: "/projects/proof-of-execution/mixer-column.webp",
       alt: "CAD model of a custom industrial mixer",
     },
   },
@@ -30,7 +30,7 @@ const FLAGSHIPS: Flagship[] = [
     note: "Packages range from standard lines at GHS 150K to fully automated facilities.",
     idealFor: "Agro-processing, mining, and large-scale manufacturing.",
     image: {
-      src: "/poe-skid-angled.webp",
+      src: "/projects/proof-of-execution/processing-line.webp",
       alt: "CAD model of a processing line with control skid and three tanks",
     },
   },
@@ -40,7 +40,7 @@ const FLAGSHIPS: Flagship[] = [
     body: "Digitize, standardize, and optimize existing assets. Bring us a physical part, legacy 2D drawing, sketch, or non-native file, and we reconstruct medium- to high-fidelity 3D parametric CAD models, ISO/ASME 2D manufacturing drawings, DXF/CAM files, and realistic renderings.",
     idealFor: "Fabricators, maintenance teams, and patent filings.",
     image: {
-      src: "/poe-1.webp",
+      src: "/projects/proof-of-execution/machine-frame.webp",
       alt: "Detailed CAD assembly of a framed industrial machine",
     },
   },

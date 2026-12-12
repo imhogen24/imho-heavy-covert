@@ -33,10 +33,22 @@ const CLARIFICATIONS = [
 ];
 
 const VISUALS = [
-  { label: "CAD Model", image: "/poe-1.webp" },
-  { label: "Prototype", image: "/poe-2.webp" },
-  { label: "Fabrication", image: "/poe-3.webp" },
-  { label: "Field Deployment", image: "/poe-4.webp" },
+  {
+    label: "CAD Model",
+    image: "/projects/proof-of-execution/machine-frame.webp",
+  },
+  {
+    label: "Prototype",
+    image: "/projects/proof-of-execution/mixer-column.webp",
+  },
+  {
+    label: "Fabrication",
+    image: "/projects/proof-of-execution/furnace-condensers.webp",
+  },
+  {
+    label: "Field Deployment",
+    image: "/projects/proof-of-execution/brick-panel.webp",
+  },
 ];
 
 // POE-style cell border logic for a full-width 4-col grid (no outer left/right borders).

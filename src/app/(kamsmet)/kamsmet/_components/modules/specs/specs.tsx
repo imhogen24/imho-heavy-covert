@@ -85,16 +85,16 @@ export function Specs({ className }: { className?: string }) {
         <div className="flex flex-col justify-center gap-4 border-t muted-border p-8 lg:border-l lg:border-t-0">
           <div className="grid grid-cols-[2fr_1fr] items-center gap-5">
             <Image
-              src="/kamsmet/flatbed-side.webp"
+              src="/projects/kamsmet/flatbed-side.webp"
               alt="Side elevation of the KAMSMET chassis used for the length measurement"
-              {...renderSize("/kamsmet/flatbed-side.webp")}
+              {...renderSize("/projects/kamsmet/flatbed-side.webp")}
               sizes="(max-width: 1024px) 66vw, 256px"
               className="h-auto w-full"
             />
             <Image
-              src="/kamsmet/full-bucket-rear.webp"
+              src="/projects/kamsmet/full-bucket-rear.webp"
               alt="Rear elevation of the KAMSMET gated bulk carrier used for the width and height measurements"
-              {...renderSize("/kamsmet/full-bucket-rear.webp")}
+              {...renderSize("/projects/kamsmet/full-bucket-rear.webp")}
               sizes="(max-width: 1024px) 33vw, 128px"
               className="h-auto w-full"
             />
