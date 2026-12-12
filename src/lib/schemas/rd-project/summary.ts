@@ -1,4 +1,5 @@
 import {
+  FILE_LINKS_FIELD,
   S07_REDESIGN_FLAG,
   SERVICE_IDS,
   SERVICES,
@@ -20,13 +21,13 @@ export type RdProjectRecord = {
   projectObjective?: string;
   budgetRange?: string | null;
   targetTimeline?: string | null;
-  entryStartingPoint?: string | null;
   relatedServiceIds?: readonly string[];
   workflowSequenceMode?: string | null;
   serviceDetails?: Partial<
     Record<string, Record<string, string | string[] | undefined> | undefined>
   >;
   flags?: readonly string[] | null;
+  projectFileLinks?: string | null;
 };
 
 export type SummaryField = {
@@ -95,10 +96,6 @@ export const describeRdProject = (
       title: "Service Selection",
       fields: [
         {
-          label: "What stage are you starting from?",
-          value: record.entryStartingPoint ?? undefined,
-        },
-        {
           label: "Selected IMHOGEN Services",
           value: services.map(serviceLabel),
         },
@@ -122,6 +119,15 @@ export const describeRdProject = (
         label: field.label,
         value: answers[field.key],
       })),
+    });
+  }
+
+  if (record.projectFileLinks) {
+    sections.push({
+      title: "File Attachments",
+      fields: [
+        { label: FILE_LINKS_FIELD.label, value: record.projectFileLinks },
+      ],
     });
   }
 

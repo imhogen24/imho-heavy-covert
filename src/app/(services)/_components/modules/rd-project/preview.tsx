@@ -4,6 +4,7 @@ import { describeRdProject } from "@/lib/schemas/rd-project/summary";
 import type { RdProjectFormInput } from "@/lib/schemas/rd-project/z";
 import {
   BriefcaseBusiness,
+  FolderOpen,
   ListChecks,
   type LucideIcon,
   Settings,
@@ -19,6 +20,7 @@ const SECTION_ICONS = new Map<string, LucideIcon>([
   ["Client Information", User],
   ["Project Overview", BriefcaseBusiness],
   ["Service Selection", ListChecks],
+  ["File Attachments", FolderOpen],
 ]);
 
 /** Live preview of the answers so far, including only the picked services. */

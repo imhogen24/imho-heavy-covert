@@ -11,11 +11,11 @@ type Flagship = {
   image: { src: string; alt: string };
 };
 
-/** Section 03 — the three flagship offers, in the sheet's own names. */
+/** Section 03 — the three flagship offers, under their directory names. */
 const FLAGSHIPS: Flagship[] = [
   {
     tier: "Tier 1 Flagship — S02",
-    title: "Custom Product Development",
+    title: "Product Design & Development",
     body: "Turn complex problems into robust physical realities. Starting from established requirements, we engineer bespoke industrial machinery, components, and equipment systems—covering functional design, form design, 3D parametric CAD, engineering analysis, and Bills of Materials (BOM).",
     idealFor: "Startups and enterprises needing proprietary equipment.",
     image: {
@@ -24,8 +24,8 @@ const FLAGSHIPS: Flagship[] = [
     },
   },
   {
-    tier: "Tier 1 Flagship — S03 & S04",
-    title: "Turnkey Process & Factory Infrastructure",
+    tier: "Tier 1 Flagship — S03",
+    title: "Process Design & Optimization",
     body: "Scale up with mathematical predictability. We design complete interconnected transformation processes and factory workflows—delivering Block & Process Flow Diagrams, Material & Energy Balances, P&IDs, and facility layouts.",
     note: "Packages range from standard lines at GHS 150K to fully automated facilities.",
     idealFor: "Agro-processing, mining, and large-scale manufacturing.",
@@ -36,7 +36,7 @@ const FLAGSHIPS: Flagship[] = [
   },
   {
     tier: "Tier 3 Fast-Track Flagship — S07",
-    title: "Engineering Drafting & Reverse Engineering",
+    title: "CAD-Enabled Design & Building",
     body: "Digitize, standardize, and optimize existing assets. Bring us a physical part, legacy 2D drawing, sketch, or non-native file, and we reconstruct medium- to high-fidelity 3D parametric CAD models, ISO/ASME 2D manufacturing drawings, DXF/CAM files, and realistic renderings.",
     idealFor: "Fabricators, maintenance teams, and patent filings.",
     image: {
