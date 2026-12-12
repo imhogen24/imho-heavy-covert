@@ -521,12 +521,12 @@ export const RdProjectFormAction = async ({
       projectObjective: data.projectObjective,
       budgetRange: orNull(data.budgetRange),
       targetTimeline: orNull(data.targetTimeline),
-      entryStartingPoint: orNull(data.entryStartingPoint),
       relatedServiceIds: data.relatedServiceIds,
       workflowSequenceMode: orNull(data.workflowSequenceMode),
       serviceDetails: data.serviceDetails,
       flags: data.flags,
       projectAttachments: data.projectAttachments,
+      projectFileLinks: orNull(data.projectFileLinks),
       // The schema only accepts a submission whose terms box is ticked.
       termsAcceptedAt: new Date(),
       requestId,

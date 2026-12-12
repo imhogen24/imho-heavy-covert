@@ -1,7 +1,8 @@
 /**
  * Page copy from the "IMHOGEN_RD_BP_Website_Content_v2" sheet (WEB-RDBI-001),
- * kept verbatim. Service names here are the RDBI directory names; the
- * flagship cards use the sheet's marketing names (see flagships.tsx).
+ * kept verbatim. The directory names here are the ones used everywhere on
+ * the site (Daniel, 11 Dec 2026: "stick strictly to the names under the
+ * service directory").
  */
 
 import type { ServiceId } from "@/lib/schemas/rd-project/fields";

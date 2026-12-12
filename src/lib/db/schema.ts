@@ -333,6 +333,8 @@ export const rdProjectSubmissions = pgTable(
     projectObjective: text("project_objective").notNull(),
     budgetRange: text("budget_range"),
     targetTimeline: text("target_timeline"),
+    // F-10 "starting stage" helper, removed from the form in Dec 2026 at
+    // Daniel's request; kept so earlier rows stay readable.
     entryStartingPoint: text("entry_starting_point"),
     // e.g. ["S01", "S02", "S04"]
     relatedServiceIds: jsonb("related_service_ids").$type<string[]>().notNull(),
@@ -346,6 +348,8 @@ export const rdProjectSubmissions = pgTable(
       .$type<string[]>()
       .default([])
       .notNull(),
+    // Links (and access keys) for files too large to upload directly.
+    projectFileLinks: text("project_file_links"),
     // When the submitter accepted the terms of agreement.
     termsAcceptedAt: timestamp("terms_accepted_at", {
       withTimezone: true,

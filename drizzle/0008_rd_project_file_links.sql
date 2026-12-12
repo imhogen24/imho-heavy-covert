@@ -1,0 +1,1 @@
+ALTER TABLE "rd_project_submissions" ADD COLUMN "project_file_links" text;

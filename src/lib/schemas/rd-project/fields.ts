@@ -116,7 +116,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     ],
   },
   S02: {
-    name: "Custom Product Design & Development",
+    name: "Product Design & Development",
     flagship: "Flagship Tier 1",
     moduleHeading: "S02: Product Design & Development (Flagship)",
     fields: [
@@ -187,7 +187,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     ],
   },
   S03: {
-    name: "Turnkey Process Design & Optimization",
+    name: "Process Design & Optimization",
     flagship: "Flagship Tier 1",
     moduleHeading: "S03: Process Design & Optimization (Flagship)",
     fields: [
@@ -399,7 +399,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     ],
   },
   S07: {
-    name: "Engineering Drafting & Reverse Engineering (CAD)",
+    name: "CAD-Enabled Design & Building",
     flagship: "Flagship Tier 3",
     moduleHeading: "S07: CAD-Enabled Design & Building (Flagship)",
     fields: [
@@ -473,7 +473,8 @@ export const SERVICES: Record<ServiceId, Service> = {
           "Yes — Needs redesign/new performance (Auto-flag S02)",
         ],
         required: true,
-        helper: "Substantial redesign is scoped under S02",
+        helper:
+          "Substantial redesign is scoped under S02, which is added to your request",
       },
     ],
   },
@@ -648,38 +649,18 @@ export const BUDGET_OPTIONS = PROJECT_FIELDS.budgetRange.options;
 /** F-09 */
 export const TIMELINE_OPTIONS = PROJECT_FIELDS.targetTimeline.options;
 
-/**
- * F-10 options. The sheet lists them in S01–S08 order, so each option points
- * at the service in the same position; picking one ticks it in F-11.
- */
-export const STARTING_POINT_LABELS = [
-  "Unresolved problem or idea",
-  "Established product requirements",
-  "New or existing transformation process",
-  "Defined product package needing manufacturing",
-  "Informal/scattered engineering practices",
-  "Existing technical info needing publication",
-  "Physical part or legacy drawing to digitize",
-  "Active operation seeking productivity/margin gains",
-] as const;
-
-export const serviceForStartingPoint = (
-  label: string,
-): ServiceId | undefined => {
-  const index = STARTING_POINT_LABELS.findIndex((option) => option === label);
-
-  return index === -1 ? undefined : SERVICE_IDS[index];
-};
-
-/** F-10, an optional helper that ticks the matching service in F-11. */
-export const STARTING_POINT_FIELD = {
-  id: "F-10",
-  key: "entry_starting_point",
-  kind: "select",
-  label: "What stage are you starting from?",
-  options: STARTING_POINT_LABELS,
+/** F-47b: where to find files too large to upload directly. */
+export const FILE_LINKS_FIELD = {
+  id: "F-47b",
+  key: "project_file_links",
+  kind: "textarea",
+  label: "Links to Larger Files",
+  max: 2000,
   required: false,
-  helper: "Optional helper that highlights matching RDBI services below",
+  placeholder:
+    "e.g., Full CAD assembly (STEP, 400MB): https://drive.google.com/…",
+  helper:
+    "For files over 50MB, upload them to Google Drive, OneDrive or a similar service, then paste the links, any access keys, and a short description of each file",
 } as const satisfies FieldDef;
 
 /** F-12, shown only when more than one service is selected. */
@@ -702,7 +683,7 @@ export const SEQUENCE_OPTIONS = SEQUENCE_FIELD.options;
 /** F-28's third option; set automatically when S02 and S04 are both picked. */
 export const S04_PACKAGE_FROM_S02 = "Being developed under S02 in this request";
 
-/** F-43's "Yes" option, which flags the request for S02 scoping. */
+/** F-43's "Yes" option: ticks S02 in the form and flags the request. */
 export const S07_REDESIGN_YES =
   "Yes — Needs redesign/new performance (Auto-flag S02)";
 

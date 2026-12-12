@@ -11,13 +11,13 @@ import { ProjectFilesSchema } from "@/lib/schemas/uploads/z";
 
 import {
   BUDGET_OPTIONS,
+  FILE_LINKS_FIELD,
   type FieldDef,
   S07_REDESIGN_FLAG,
   S07_REDESIGN_YES,
   SEQUENCE_OPTIONS,
   SERVICE_IDS,
   SERVICES,
-  STARTING_POINT_LABELS,
   type ServiceId,
   TIMELINE_OPTIONS,
 } from "./fields";
@@ -100,8 +100,7 @@ export const RdProjectSchema = z
     budgetRange: optionalChoice(BUDGET_OPTIONS),
     targetTimeline: optionalChoice(TIMELINE_OPTIONS),
 
-    // LAYER 2 — DYNAMIC SERVICE SELECTOR (F-10 – F-12)
-    entryStartingPoint: optionalChoice(STARTING_POINT_LABELS),
+    // LAYER 2 — DYNAMIC SERVICE SELECTOR (F-11 – F-12)
     relatedServiceIds: z
       .array(ServiceIdSchema)
       .min(1, { error: "Select at least one service" }),
@@ -115,6 +114,7 @@ export const RdProjectSchema = z
 
     // LAYER 4 — ATTACHMENTS & TERMS (F-47 – F-49)
     projectAttachments: ProjectFilesSchema,
+    projectFileLinks: optionalText(FILE_LINKS_FIELD.max),
     // Not `z.literal(true)`: the checkbox defaults to false, so the form input
     // type has to stay `boolean`.
     termsAccepted: z.boolean().refine((value) => value === true, {
@@ -122,7 +122,24 @@ export const RdProjectSchema = z
     }),
   })
   .superRefine((data, ctx) => {
-    for (const id of new Set(data.relatedServiceIds)) {
+    const picked = new Set(data.relatedServiceIds);
+
+    // F-43 "Yes" ticks S02 in the form; a request that unticks it again
+    // can't be scoped, so ask for S02 or a "No" answer.
+    if (
+      picked.has("S07") &&
+      !picked.has("S02") &&
+      data.serviceDetails.S07?.s07_redesign_flag === S07_REDESIGN_YES
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "A redesign is scoped under S02 – Product Design & Development. Tick S02, or choose “No” if you only need a faithful reconstruction.",
+        path: ["serviceDetails", "S07", "s07_redesign_flag"],
+      });
+    }
+
+    for (const id of picked) {
       const result = MODULE_SCHEMAS[id].safeParse(
         data.serviceDetails[id] ?? {},
       );
@@ -168,7 +185,7 @@ export const RdProjectSchema = z
           : undefined,
       budgetRange: data.budgetRange || undefined,
       targetTimeline: data.targetTimeline || undefined,
-      entryStartingPoint: data.entryStartingPoint || undefined,
+      projectFileLinks: data.projectFileLinks?.trim() || undefined,
       serviceDetails,
       flags:
         serviceDetails.S07?.s07_redesign_flag === S07_REDESIGN_YES
