@@ -49,12 +49,12 @@ export function Intro({ className }: { className?: string }) {
                 className="group flex h-full flex-col gap-3 p-8 md:p-10 transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
                 <Image
-                  src={stage.image.src}
-                  alt={stage.image.alt}
-                  width={720}
-                  height={720}
-                  sizes="160px"
-                  className="mb-3 size-32 md:size-40 rounded-xl border muted-border bg-background transition-transform duration-300 group-hover:scale-[1.03]"
+                  src={stage.icon}
+                  alt=""
+                  width={320}
+                  height={320}
+                  sizes="80px"
+                  className="mb-3 size-16 md:size-20 rounded-xl border muted-border bg-background p-1"
                 />
                 <span className="mt-auto flex flex-wrap gap-1.5">
                   {stage.services.map((service) => (

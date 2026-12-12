@@ -22,8 +22,8 @@ export type DirectoryStage = {
   /** Short name, used where the four stages are listed together. */
   name: string;
   heading: string;
-  /** Blueprint drawing for the stage (Daniel's "4 Pillars of RDBI" set). */
-  image: { src: string; alt: string };
+  /** Stage icon (Daniel's "RDBI GRAPHIC IMAGE" set, 12 Dec 2026). */
+  icon: string;
   services: DirectoryService[];
 };
 
@@ -32,10 +32,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "validate-and-define",
     name: "Validate & Define",
     heading: "Before the Flagships — Validate & Define",
-    image: {
-      src: "/rd/stages/validate-and-define.webp",
-      alt: "Blueprint drawing of a checkmark on a drafting grid",
-    },
+    icon: "/rd/stages/validate-and-define.webp",
     services: [
       {
         id: "S01",
@@ -55,10 +52,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "engineer-and-reconstruct",
     name: "Engineer & Reconstruct",
     heading: "The Flagships — Engineer & Reconstruct",
-    image: {
-      src: "/rd/stages/engineer-and-reconstruct.webp",
-      alt: "Blueprint drawing of a drafting compass on a drafting grid",
-    },
+    icon: "/rd/stages/engineer-and-reconstruct.webp",
     services: [
       {
         id: "S02",
@@ -96,10 +90,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "product-to-production",
     name: "Product to Production",
     heading: "Bridging Product to Production — Manufacture",
-    image: {
-      src: "/rd/stages/product-to-production.webp",
-      alt: "Blueprint drawing of a machine on a drafting grid",
-    },
+    icon: "/rd/stages/product-to-production.webp",
     services: [
       {
         id: "S04",
@@ -119,10 +110,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "scale-document-optimize",
     name: "Scale, Document & Optimize",
     heading: "Scale, Document & Optimize — Sustain & Grow",
-    image: {
-      src: "/rd/stages/scale-document-optimize.webp",
-      alt: "Blueprint drawing of a monitor with a rising chart on a drafting grid",
-    },
+    icon: "/rd/stages/scale-document-optimize.webp",
     services: [
       {
         id: "S05",
