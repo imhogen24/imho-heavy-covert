@@ -1,9 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { ArrowUpIcon } from "@phosphor-icons/react/dist/ssr/ArrowUp";
-import { GUIDED_PROMPTS, serviceAnchor, startProjectHref } from "../../content";
+import {
+  GUIDED_PROMPTS,
+  serviceAnchor,
+  serviceIcon,
+  startProjectHref,
+} from "../../content";
 
 /** Section 08 — Guided Navigation (Start With What You Have). */
 export function Guided({ className }: { className?: string }) {
@@ -26,9 +32,19 @@ export function Guided({ className }: { className?: string }) {
             key={item.id}
             className="flex flex-col justify-between gap-8 bg-background p-8"
           >
-            <p className="text-base font-medium leading-snug text-pretty">
-              &ldquo;{item.prompt}&rdquo;
-            </p>
+            <div className="flex flex-col gap-5">
+              <Image
+                src={serviceIcon(item.id)}
+                alt=""
+                width={192}
+                height={192}
+                sizes="48px"
+                className="size-12"
+              />
+              <p className="text-base font-medium leading-snug text-pretty">
+                &ldquo;{item.prompt}&rdquo;
+              </p>
+            </div>
 
             <div className="flex flex-col gap-3">
               <a
