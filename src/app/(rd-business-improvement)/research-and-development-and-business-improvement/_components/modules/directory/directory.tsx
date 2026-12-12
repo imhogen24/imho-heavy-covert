@@ -1,5 +1,12 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
-import { STAGES, serviceAnchor, type DirectoryService } from "../../content";
+import {
+  STAGES,
+  serviceAnchor,
+  serviceIcon,
+  type DirectoryService,
+} from "../../content";
 
 const ENTRY_ROWS: { label: string; key: keyof DirectoryService }[] = [
   { label: "Start here if", key: "startHere" },
@@ -14,14 +21,24 @@ function ServiceEntry({ service }: { service: DirectoryService }) {
       id={serviceAnchor(service.id)}
       className="flex flex-col gap-6 p-8 lg:p-10 scroll-mt-24"
     >
-      <h3 className="flex flex-col gap-1">
-        <span className="text-sm font-semibold tabular-nums text-[#EF7D00]">
-          {service.id}
-        </span>
-        <span className="text-lg md:text-xl font-semibold leading-snug">
-          {service.name}
-        </span>
-      </h3>
+      <div className="flex items-center gap-4">
+        <Image
+          src={serviceIcon(service.id)}
+          alt=""
+          width={192}
+          height={192}
+          sizes="56px"
+          className="size-12 md:size-14 shrink-0"
+        />
+        <h3 className="flex flex-col gap-1">
+          <span className="text-sm font-semibold tabular-nums text-[#EF7D00]">
+            {service.id}
+          </span>
+          <span className="text-lg md:text-xl font-semibold leading-snug">
+            {service.name}
+          </span>
+        </h3>
+      </div>
 
       <dl className="grid grid-cols-1 md:grid-cols-[10rem_1fr] gap-x-8 gap-y-4">
         {ENTRY_ROWS.map(({ label, key }) => {
@@ -79,6 +96,14 @@ export function Directory({ className }: { className?: string }) {
               <h2 className="text-xl md:text-2xl font-bold leading-tight tracking-tight text-balance">
                 {stage.heading}
               </h2>
+              <Image
+                src={stage.image.src}
+                alt={stage.image.alt}
+                width={720}
+                height={720}
+                sizes="(min-width: 1024px) 320px, 192px"
+                className="mt-3 size-48 lg:size-auto lg:w-full lg:max-w-80 aspect-square rounded-xl border muted-border bg-background"
+              />
             </div>
           </div>
 

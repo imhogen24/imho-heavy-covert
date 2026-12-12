@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -45,9 +46,17 @@ export function Intro({ className }: { className?: string }) {
             >
               <Link
                 href={`#${stage.slug}`}
-                className="group flex h-full flex-col justify-end gap-3 p-8 md:p-10 transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className="group flex h-full flex-col gap-3 p-8 md:p-10 transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                <span className="flex flex-wrap gap-1.5">
+                <Image
+                  src={stage.image.src}
+                  alt={stage.image.alt}
+                  width={720}
+                  height={720}
+                  sizes="160px"
+                  className="mb-3 size-32 md:size-40 rounded-xl border muted-border bg-background transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <span className="mt-auto flex flex-wrap gap-1.5">
                   {stage.services.map((service) => (
                     <span
                       key={service.id}
