@@ -49,23 +49,23 @@ export function Hero({ className }: { className?: string }) {
         </div>
       </div>
 
-      {/* Split visual: the same processing skid as a CAD model and as a
-          commissioned line. */}
+      {/* Split visual: the same trailer as a CAD wireframe and as the
+          built machine. */}
       <div className="grid grid-cols-1 lg:grid-cols-2 border-b muted-border">
-        <div className="relative aspect-[4/3] border-b lg:border-b-0 lg:border-r muted-border">
+        <div className="relative aspect-[5/3] border-b lg:border-b-0 lg:border-r muted-border">
           <Image
-            src="/rd/skid-cad.webp"
-            alt="CAD model of a stainless-steel processing skid with three tanks"
+            src="/rd/trailer-cad.webp"
+            alt="CAD wireframe of a four-axle flatbed trailer"
             fill
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-contain p-6 md:p-10"
           />
         </div>
-        <div className="relative aspect-[4/3]">
+        <div className="relative aspect-[5/3]">
           <Image
-            src="/rd/skid-commissioned.webp"
-            alt="The same processing skid installed on a factory floor"
+            src="/rd/trailer-built.webp"
+            alt="The same four-axle flatbed trailer, built, on a road beside a container port"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"

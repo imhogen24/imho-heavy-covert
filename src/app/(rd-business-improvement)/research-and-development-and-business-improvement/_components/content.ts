@@ -22,6 +22,8 @@ export type DirectoryStage = {
   /** Short name, used where the four stages are listed together. */
   name: string;
   heading: string;
+  /** Blueprint drawing for the stage (Daniel's "4 Pillars of RDBI" set), used as background art. */
+  art: string;
   services: DirectoryService[];
 };
 
@@ -30,6 +32,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "validate-and-define",
     name: "Validate & Define",
     heading: "Before the Flagships — Validate & Define",
+    art: "/rd/stages/validate-and-define.webp",
     services: [
       {
         id: "S01",
@@ -49,6 +52,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "engineer-and-reconstruct",
     name: "Engineer & Reconstruct",
     heading: "The Flagships — Engineer & Reconstruct",
+    art: "/rd/stages/engineer-and-reconstruct.webp",
     services: [
       {
         id: "S02",
@@ -86,6 +90,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "product-to-production",
     name: "Product to Production",
     heading: "Bridging Product to Production — Manufacture",
+    art: "/rd/stages/product-to-production.webp",
     services: [
       {
         id: "S04",
@@ -105,6 +110,7 @@ export const STAGES: DirectoryStage[] = [
     slug: "scale-document-optimize",
     name: "Scale, Document & Optimize",
     heading: "Scale, Document & Optimize — Sustain & Grow",
+    art: "/rd/stages/scale-document-optimize.webp",
     services: [
       {
         id: "S05",
@@ -189,6 +195,10 @@ export const GUIDED_PROMPTS: {
     name: "Productivity & Business Support",
   },
 ];
+
+/** Daniel's icon for a service (RDBI GRAPHIC IMAGE-05…12, in S01–S08 order). */
+export const serviceIcon = (id: ServiceId) =>
+  `/rd/services/${id.toLowerCase()}.webp`;
 
 /** Anchor id of a service card in the directory. */
 export const serviceAnchor = (id: ServiceId) => id.toLowerCase();

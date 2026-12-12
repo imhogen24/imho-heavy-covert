@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 import { STAGES, serviceAnchor, type DirectoryService } from "../../content";
 
@@ -79,6 +81,19 @@ export function Directory({ className }: { className?: string }) {
               <h2 className="text-xl md:text-2xl font-bold leading-tight tracking-tight text-balance">
                 {stage.heading}
               </h2>
+              {/* Blueprint plate for the stage, dissolving into the panel. */}
+              <div
+                aria-hidden
+                className="relative mt-4 aspect-[4/3] lg:aspect-square w-full [mask-image:radial-gradient(closest-side,black_65%,transparent)]"
+              >
+                <Image
+                  src={stage.art}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
           </div>
 

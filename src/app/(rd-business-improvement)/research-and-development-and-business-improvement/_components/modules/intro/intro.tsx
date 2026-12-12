@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -45,20 +46,36 @@ export function Intro({ className }: { className?: string }) {
             >
               <Link
                 href={`#${stage.slug}`}
-                className="group flex h-full flex-col justify-end gap-3 p-8 md:p-10 transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className="group relative flex h-full flex-col overflow-hidden transition-colors hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                <span className="flex flex-wrap gap-1.5">
-                  {stage.services.map((service) => (
-                    <span
-                      key={service.id}
-                      className="rounded-full border muted-border bg-background px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground"
-                    >
-                      {service.id}
-                    </span>
-                  ))}
+                {/* Blueprint plate: muted at rest, drafted in colour on hover.
+                    It fades out above the text, so nothing sits on top of it. */}
+                <span
+                  aria-hidden
+                  className="relative block aspect-[4/3] [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
+                >
+                  <Image
+                    src={stage.art}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-center opacity-50 grayscale transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </span>
-                <span className="text-lg font-semibold leading-snug group-hover:text-[#EF7D00] transition-colors">
-                  {stage.name}
+                <span className="mt-auto flex flex-col gap-3 px-8 pb-8 md:px-10 md:pb-10">
+                  <span className="flex flex-wrap gap-1.5">
+                    {stage.services.map((service) => (
+                      <span
+                        key={service.id}
+                        className="rounded-full border muted-border bg-background px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground"
+                      >
+                        {service.id}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="text-lg font-semibold leading-snug group-hover:text-[#EF7D00] transition-colors">
+                    {stage.name}
+                  </span>
                 </span>
               </Link>
             </li>
