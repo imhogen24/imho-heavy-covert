@@ -67,14 +67,6 @@ export function Directory({ className }: { className?: string }) {
         >
           <div className="border-b lg:border-b-0 lg:border-r muted-border bg-accent">
             <div className="flex flex-col gap-3 p-8 lg:p-10 lg:sticky lg:top-20">
-              <Image
-                src={stage.icon}
-                alt=""
-                width={320}
-                height={320}
-                sizes="80px"
-                className="mb-2 size-16 md:size-20 rounded-xl border muted-border bg-background p-1"
-              />
               <span className="flex flex-wrap gap-1.5">
                 {stage.services.map((service) => (
                   <a
@@ -89,6 +81,19 @@ export function Directory({ className }: { className?: string }) {
               <h2 className="text-xl md:text-2xl font-bold leading-tight tracking-tight text-balance">
                 {stage.heading}
               </h2>
+              {/* Blueprint plate for the stage, dissolving into the panel. */}
+              <div
+                aria-hidden
+                className="relative mt-4 aspect-[4/3] lg:aspect-square w-full [mask-image:radial-gradient(closest-side,black_65%,transparent)]"
+              >
+                <Image
+                  src={stage.art}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
           </div>
 
