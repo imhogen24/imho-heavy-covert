@@ -11,17 +11,17 @@ export const gradientText =
   "text-transparent bg-clip-text bg-gradient-to-r from-[#EF7D00] to-[#FEB667]";
 
 const Hero = () => {
-  // Array of TradeTech gear images
+  // The Mwiaa work apron from every angle.
   const gearImages = [
-    "/trade-tech/Mwiaa_Gear2.1.png", // Workwear Vest - Front View
-    "/trade-tech/Mwiaa_Gear2.2.png", // Workwear Vest - Side View
-    "/trade-tech/Mwiaa_Gear2.9.png", // Workwear Jacket - Front View
-    "/trade-tech/Mwiaa_Gear2.4.png", // Workwear Pants - Front View
-    "/trade-tech/Mwiaa_Gear2.5.png", // Workwear Pants - Side View
-    "/trade-tech/Mwiaa_Gear2.6.png", // Workwear Jacket - Side View
-    "/trade-tech/Mwiaa_Gear2.7.png", // Workwear Vest - Back View
-    "/trade-tech/Mwiaa_Gear2.8.png", // Workwear Jacket - Back View
-    "/trade-tech/Mwiaa_Gear2.1.png", // Workwear Vest - Detail View
+    "/projects/trade-tech/mwiaa-apron-model-front.png",
+    "/projects/trade-tech/mwiaa-apron-model-side.png",
+    "/projects/trade-tech/mwiaa-apron-strap-detail.png",
+    "/projects/trade-tech/mwiaa-apron-model-quarter.png",
+    "/projects/trade-tech/mwiaa-apron-front.png",
+    "/projects/trade-tech/mwiaa-apron-side.png",
+    "/projects/trade-tech/mwiaa-apron-side-reverse.png",
+    "/projects/trade-tech/mwiaa-apron-back-quarter.png",
+    "/projects/trade-tech/mwiaa-apron-model-front.png",
   ];
 
   return (

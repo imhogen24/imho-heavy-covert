@@ -18,12 +18,12 @@ const Top = () => {
               <div className="flex justify-center items-center w-full h-full rounded-full border muted-border">
                 <div className="w-1/2 h-1/2">
                   <img
-                    src="/obelisk.svg"
+                    src="/illustrations/obelisk.svg"
                     alt="obelistk-icon"
                     className="w-full h-full opacity-40 object-contain dark:hidden"
                   />
                   <img
-                    src="/obelisk.svg"
+                    src="/illustrations/obelisk.svg"
                     alt="obelisk-icon"
                     className="w-full opacity-10 h-full object-contain hidden dark:block"
                   />
@@ -38,12 +38,12 @@ const Top = () => {
               <div className="flex justify-center items-center w-full h-full rounded-full border muted-border">
                 <div className="w-1/2 h-1/2">
                   <img
-                    src="/heaven-and-earth.svg"
+                    src="/illustrations/heaven-and-earth.svg"
                     alt="heaven-and-earth-icon"
                     className="w-full h-full opacity-40 object-contain dark:hidden"
                   />
                   <img
-                    src="/heaven-and-earth.svg"
+                    src="/illustrations/heaven-and-earth.svg"
                     alt="heaven-and-earth-icon"
                     className="w-full h-full opacity-10 object-contain hidden dark:block"
                   />
@@ -58,12 +58,12 @@ const Top = () => {
               <div className="w-full h-full rounded-full border muted-border flex items-center justify-center">
                 <div className="w-1/2 h-1/2">
                   <img
-                    src="/logos/imho-outlined.png"
+                    src="/brand/logo-outlined.png"
                     alt="imho-outlined-logo"
                     className="w-full h-full object-contain dark:hidden"
                   />
                   <img
-                    src="/logos/imho-outlined.png"
+                    src="/brand/logo-outlined.png"
                     alt="imho-outlined-logo"
                     className="w-full h-full object-contain hidden dark:block"
                   />
@@ -78,12 +78,12 @@ const Top = () => {
               <div className="flex justify-center items-center w-full h-full rounded-full border muted-border">
                 <div className="w-1/2 h-1/2">
                   <img
-                    src="/sun.svg"
+                    src="/illustrations/sun.svg"
                     alt="sun-icon"
                     className="w-full h-full opacity-40 object-contain dark:hidden"
                   />
                   <img
-                    src="/sun.svg"
+                    src="/illustrations/sun.svg"
                     alt="sun-icon"
                     className="w-full h-full opacity-10 object-contain hidden dark:block"
                   />
@@ -98,12 +98,12 @@ const Top = () => {
               <div className="flex justify-center items-center w-full h-full rounded-full border muted-border">
                 <div className="w-1/2 h-1/2">
                   <img
-                    src="/pyramid.svg"
+                    src="/illustrations/pyramid.svg"
                     alt="pyramid-icon"
                     className="w-full h-full opacity-40 object-contain dark:hidden"
                   />
                   <img
-                    src="/pyramid.svg"
+                    src="/illustrations/pyramid.svg"
                     alt="pyramid-icon"
                     className="w-full h-full opacity-10 object-contain hidden dark:block"
                   />

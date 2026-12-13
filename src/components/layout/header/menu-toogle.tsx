@@ -54,7 +54,7 @@ export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
     <Sheet open={isMenuOpen} onOpenChange={onToggleMenuOpen}>
       <SheetContent className=" w-full border-muted" side={"top"}>
         <Link href="/" onClick={handleLinkClick}>
-          <Image src="/logos/nav-logo.png" alt="Logo" width={100} height={24} />
+          <Image src="/brand/logo-nav.png" alt="Logo" width={100} height={24} />
         </Link>
         <motion.div
           className="mt-12 flex w-full flex-col items-start gap-y-4"

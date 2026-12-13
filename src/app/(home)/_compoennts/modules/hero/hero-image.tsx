@@ -8,7 +8,7 @@ const HeroImage = () => {
         className="absolute h-[260px] w-[260px] rounded-full bg-[radial-gradient(circle,_#FEB667_0%,_#EF7D00_45%,_transparent_72%)] opacity-15 blur-[70px] sm:h-[320px] sm:w-[320px] dark:opacity-35 lg:h-[380px] lg:w-[380px]"
       />
       <Image
-        src="/hero.png"
+        src="/home/hero-processing-line.png"
         alt="IMHO GEN engineering systems"
         width={1024}
         height={1536}

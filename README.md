@@ -6,7 +6,7 @@ IMHO Heavy Covert is a web application for an engineering and product-developmen
 
 ```text
 imho-heavy-covert/
-├── public/                  # Static assets, logos, and trade-tech media
+├── public/                  # Static assets, grouped by purpose (see AGENTS.md)
 ├── drizzle/                 # Database migrations
 ├── docs/                    # Internal technical notes
 ├── src/

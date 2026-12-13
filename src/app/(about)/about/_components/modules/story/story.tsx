@@ -51,7 +51,7 @@ export function Story({ className }: { className?: string }) {
     >
       <div className="relative isolate overflow-hidden px-8 pt-16 pb-14 md:px-14 md:pt-24 md:pb-20">
         <Image
-          src="/about_overlay.jpg"
+          src="/about/team-opoku-ware-museum.jpg"
           alt=""
           aria-hidden
           fill

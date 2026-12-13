@@ -15,22 +15,22 @@ export type ModelImage = {
  */
 const RENDER_SIZES = new Map(
   Object.entries({
-    "/kamsmet/flatbed-hero.webp": { width: 1600, height: 828 },
-    "/kamsmet/flatbed-side.webp": { width: 1600, height: 346 },
-    "/kamsmet/flatbed-rear-quarter.webp": { width: 1600, height: 700 },
-    "/kamsmet/flatbed-deck.webp": { width: 1600, height: 899 },
-    "/kamsmet/flatbed-rear.webp": { width: 1600, height: 695 },
-    "/kamsmet/axle-array.webp": { width: 1600, height: 899 },
-    "/kamsmet/landing-gear.webp": { width: 1600, height: 784 },
-    "/kamsmet/full-bucket-hero.webp": { width: 1600, height: 745 },
-    "/kamsmet/full-bucket-rear.webp": { width: 1084, height: 1600 },
-    "/kamsmet/full-bucket-front.webp": { width: 1083, height: 1600 },
-    "/kamsmet/full-bucket-quarter.webp": { width: 1600, height: 698 },
-    "/kamsmet/full-bucket-side.webp": { width: 1600, height: 448 },
-    "/kamsmet/half-bucket-hero.webp": { width: 1600, height: 699 },
-    "/kamsmet/half-bucket-side.webp": { width: 1600, height: 633 },
-    "/kamsmet/half-bucket-rear.webp": { width: 1600, height: 805 },
-    "/kamsmet/half-bucket-front.webp": { width: 1600, height: 825 },
+    "/projects/kamsmet/flatbed-hero.webp": { width: 1600, height: 828 },
+    "/projects/kamsmet/flatbed-side.webp": { width: 1600, height: 346 },
+    "/projects/kamsmet/flatbed-rear-quarter.webp": { width: 1600, height: 700 },
+    "/projects/kamsmet/flatbed-deck.webp": { width: 1600, height: 899 },
+    "/projects/kamsmet/flatbed-rear.webp": { width: 1600, height: 695 },
+    "/projects/kamsmet/axle-array.webp": { width: 1600, height: 899 },
+    "/projects/kamsmet/landing-gear.webp": { width: 1600, height: 784 },
+    "/projects/kamsmet/full-bucket-hero.webp": { width: 1600, height: 745 },
+    "/projects/kamsmet/full-bucket-rear.webp": { width: 1084, height: 1600 },
+    "/projects/kamsmet/full-bucket-front.webp": { width: 1083, height: 1600 },
+    "/projects/kamsmet/full-bucket-quarter.webp": { width: 1600, height: 698 },
+    "/projects/kamsmet/full-bucket-side.webp": { width: 1600, height: 448 },
+    "/projects/kamsmet/half-bucket-hero.webp": { width: 1600, height: 699 },
+    "/projects/kamsmet/half-bucket-side.webp": { width: 1600, height: 633 },
+    "/projects/kamsmet/half-bucket-rear.webp": { width: 1600, height: 805 },
+    "/projects/kamsmet/half-bucket-front.webp": { width: 1600, height: 825 },
   }),
 );
 
@@ -73,22 +73,22 @@ export const TRAILER_MODELS: TrailerModel[] = [
       { text: "High-visibility safety yellow side guards." },
     ],
     hero: {
-      src: "/kamsmet/flatbed-hero.webp",
+      src: "/projects/kamsmet/flatbed-hero.webp",
       alt: "KAMSMET standard flatbed trailer with raised front headboard, three-quarter view",
     },
     // The bare side elevation is too flat to hold a square cell; it carries the
     // measurement key in the specs table instead.
     views: [
       {
-        src: "/kamsmet/flatbed-deck.webp",
+        src: "/projects/kamsmet/flatbed-deck.webp",
         alt: "Elevated view of the KAMSMET flatbed trailer deck",
       },
       {
-        src: "/kamsmet/flatbed-rear-quarter.webp",
+        src: "/projects/kamsmet/flatbed-rear-quarter.webp",
         alt: "KAMSMET flatbed trailer rear three-quarter view",
       },
       {
-        src: "/kamsmet/flatbed-rear.webp",
+        src: "/projects/kamsmet/flatbed-rear.webp",
         alt: "KAMSMET flatbed trailer rear view showing lighting cluster and mudguards",
       },
     ],
@@ -117,20 +117,20 @@ export const TRAILER_MODELS: TrailerModel[] = [
       },
     ],
     hero: {
-      src: "/kamsmet/half-bucket-hero.webp",
+      src: "/projects/kamsmet/half-bucket-hero.webp",
       alt: "KAMSMET half-bucket gated cargo trailer, rear three-quarter view",
     },
     views: [
       {
-        src: "/kamsmet/half-bucket-side.webp",
+        src: "/projects/kamsmet/half-bucket-side.webp",
         alt: "KAMSMET half-bucket trailer side profile showing solid lower bucket and slatted upper cage",
       },
       {
-        src: "/kamsmet/half-bucket-front.webp",
+        src: "/projects/kamsmet/half-bucket-front.webp",
         alt: "KAMSMET half-bucket trailer front view",
       },
       {
-        src: "/kamsmet/half-bucket-rear.webp",
+        src: "/projects/kamsmet/half-bucket-rear.webp",
         alt: "KAMSMET half-bucket trailer rear view with double swing gate",
       },
     ],
@@ -163,24 +163,24 @@ export const TRAILER_MODELS: TrailerModel[] = [
       },
     ],
     hero: {
-      src: "/kamsmet/full-bucket-hero.webp",
+      src: "/projects/kamsmet/full-bucket-hero.webp",
       alt: "KAMSMET full-bucket gated bulk carrier, rear three-quarter view",
     },
     views: [
       {
-        src: "/kamsmet/full-bucket-side.webp",
+        src: "/projects/kamsmet/full-bucket-side.webp",
         alt: "KAMSMET full-bucket trailer side profile",
       },
       {
-        src: "/kamsmet/full-bucket-quarter.webp",
+        src: "/projects/kamsmet/full-bucket-quarter.webp",
         alt: "KAMSMET full-bucket trailer front three-quarter view",
       },
       {
-        src: "/kamsmet/full-bucket-front.webp",
+        src: "/projects/kamsmet/full-bucket-front.webp",
         alt: "KAMSMET full-bucket trailer front view",
       },
       {
-        src: "/kamsmet/full-bucket-rear.webp",
+        src: "/projects/kamsmet/full-bucket-rear.webp",
         alt: "KAMSMET full-bucket trailer rear view",
       },
     ],
@@ -191,7 +191,7 @@ export const PLATFORM_GROUPS = [
   {
     title: "Core Performance Features",
     image: {
-      src: "/kamsmet/axle-array.webp",
+      src: "/projects/kamsmet/axle-array.webp",
       alt: "KAMSMET standardized triple-axle bogie with 16-wheel dual-hub array",
     },
     features: [
@@ -212,7 +212,7 @@ export const PLATFORM_GROUPS = [
   {
     title: "Landing Gear",
     image: {
-      src: "/kamsmet/landing-gear.webp",
+      src: "/projects/kamsmet/landing-gear.webp",
       alt: "KAMSMET dual-speed landing gear assembly with pivoting sand-shoes",
     },
     features: [

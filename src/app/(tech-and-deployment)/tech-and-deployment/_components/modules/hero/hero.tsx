@@ -63,9 +63,9 @@ export function Hero({ className }: { className?: string }) {
         style={{ maxWidth: FRAME_WIDTH }}
       >
         <CadFieldSlider
-          cadSrc="/trade-tech/Mwiaa_Gear2.5.png"
-          fieldSrc="/trade-tech/Mwiaa_Gear2.5.png"
-          alt="Trading Gear vest render"
+          cadSrc="/projects/trade-tech/mwiaa-apron-front.png"
+          fieldSrc="/projects/trade-tech/mwiaa-apron-front.png"
+          alt="Trading Gear apron render"
           fit="cover"
           sizes={`${FRAME_WIDTH}px`}
           className="aspect-[4/5]"

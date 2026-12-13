@@ -98,7 +98,7 @@ export const HERO_ICONS: HeroIconProps[] = [
 export const WORK_WITH_US: WorkWithUsProps[] = [
   {
     idx: 0,
-    image: "/sun.svg",
+    image: "/illustrations/sun.svg",
     title: "Custom Engineering & Factory Solutions",
     description:
       "Bring us your product or process brief and we will turn it into a manufacturable system. Define the material, energy, and information going in, the transformation required, and the throughput you need out — we cover machine design, industrial design, prototyping, testing, and complete processing lines.",
@@ -109,7 +109,7 @@ export const WORK_WITH_US: WorkWithUsProps[] = [
   },
   {
     idx: 1,
-    image: "/obelisk.svg",
+    image: "/illustrations/obelisk.svg",
     title: "Engineering Drafting & Digitization",
     description:
       "Rely on our drafting team to document your designs through detailed models, engineering drawings, and 3D renderings. Bring us a physical part, legacy 2D drawings, hand sketches, or existing 3D models — for manufacturing, patent filings, presentations, marketing, user manuals, or academic publications.",
@@ -298,29 +298,29 @@ export const MARQUEE: MarqueeProps[] = [
   },
   {
     id: 12,
-    image: "/logos/amsha-africa.png",
-    imageLight: "/logos/amsha-africa.png",
+    image: "/partners/amsha-africa.png",
+    imageLight: "/partners/amsha-africa.png",
     ImageWidth: 549,
     ImageHeight: 263,
   },
   {
     id: 13,
-    image: "/logos/kamsmet.png",
-    imageLight: "/logos/kamsmet.png",
+    image: "/partners/kamsmet.png",
+    imageLight: "/partners/kamsmet.png",
     ImageWidth: 600,
     ImageHeight: 110,
   },
   {
     id: 14,
-    image: "/logos/simcha.png",
-    imageLight: "/logos/simcha.png",
+    image: "/partners/simcha.png",
+    imageLight: "/partners/simcha.png",
     ImageWidth: 600,
     ImageHeight: 540,
   },
   {
     id: 15,
-    image: "/logos/womens-haven-africa.png",
-    imageLight: "/logos/womens-haven-africa.png",
+    image: "/partners/womens-haven-africa.png",
+    imageLight: "/partners/womens-haven-africa.png",
     ImageWidth: 457,
     ImageHeight: 392,
   },
