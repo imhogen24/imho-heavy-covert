@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { HandHeartIcon } from "@phosphor-icons/react/dist/ssr/HandHeart";
 import { AcademySupportForm } from "../../_components/modules/academy-support/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Support Engineering Capability Development",
+};
 
 const AcademySupportPage = () => {
   return (

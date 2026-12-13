@@ -9,8 +9,7 @@ import {
   CapabilityAssessmentFormAction,
   CohortSponsorshipFormAction,
   DesignForgeFormAction,
-  CustomEngineeringFormAction,
-  DraftingDigitizationFormAction,
+  RdProjectFormAction,
   type Submission,
 } from "@/actions/action";
 import { ContactFormSchema } from "@/lib/schemas/contact-form/z";
@@ -20,8 +19,7 @@ import { AcademySupportSchema } from "@/lib/schemas/academy-support/z";
 import { CapabilityAssessmentSchema } from "@/lib/schemas/capability-assessment/z";
 import { CohortSponsorshipSchema } from "@/lib/schemas/cohort-sponsorship/z";
 import { DesignForgeSchema } from "@/lib/schemas/design-forge/z";
-import { CustomEngineeringSchema } from "@/lib/schemas/custom-engineering/z";
-import { DraftingDigitizationSchema } from "@/lib/schemas/drafting-digitization/z";
+import { RdProjectSchema } from "@/lib/schemas/rd-project/z";
 import { submissionRatelimit } from "@/lib/rate-limit";
 
 // Generated once per form fill on the client and resent on every retry, so a
@@ -150,22 +148,7 @@ const handlers = new Map([
     "design-forge",
     submissionHandler(DesignForgeSchema, "DF", DesignForgeFormAction),
   ],
-  [
-    "custom-engineering",
-    submissionHandler(
-      CustomEngineeringSchema,
-      "T1",
-      CustomEngineeringFormAction,
-    ),
-  ],
-  [
-    "drafting-digitization",
-    submissionHandler(
-      DraftingDigitizationSchema,
-      "T3",
-      DraftingDigitizationFormAction,
-    ),
-  ],
+  ["rd-project", submissionHandler(RdProjectSchema, "RD", RdProjectFormAction)],
 ]);
 
 export async function POST(

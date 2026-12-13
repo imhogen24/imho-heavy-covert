@@ -19,7 +19,7 @@ const Footer = () => {
             <div className="flex flex-row md:flex-col lg:flex-row gap-[32px] p-[24px] md:p-[48px] ">
               <div className="relative w-16 h-16 rounded-full overflow-hidden flex-shrink-0">
                 <Image
-                  src="/logos/footer-logo.png"
+                  src="/brand/logo-footer.png"
                   alt="logo"
                   className="object-cover"
                   fill

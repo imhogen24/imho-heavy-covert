@@ -4,15 +4,13 @@ import { academySupportPdfConfig } from "./lib/config/academy-support-config";
 import { capabilityAssessmentPdfConfig } from "./lib/config/capability-assessment-config";
 import { cohortSponsorshipPdfConfig } from "./lib/config/cohort-sponsorship-config";
 import { designForgePdfConfig } from "./lib/config/design-forge-config";
-import { customEngineeringPdfConfig } from "./lib/config/custom-engineering-config";
-import { draftingDigitizationPdfConfig } from "./lib/config/drafting-digitization-config";
+import { rdProjectPdfConfig } from "./lib/config/rd-project-config";
 import { AcademyPartnershipFormData } from "@/lib/schemas/academy-partnership/z";
 import { AcademySupportFormData } from "@/lib/schemas/academy-support/z";
 import { CapabilityAssessmentFormData } from "@/lib/schemas/capability-assessment/z";
 import { CohortSponsorshipFormData } from "@/lib/schemas/cohort-sponsorship/z";
 import { DesignForgeFormData } from "@/lib/schemas/design-forge/z";
-import { CustomEngineeringFormData } from "@/lib/schemas/custom-engineering/z";
-import { DraftingDigitizationFormData } from "@/lib/schemas/drafting-digitization/z";
+import type { RdProjectRecord } from "@/lib/schemas/rd-project/summary";
 
 export const AcademyPartnershipPDF = ({
   data,
@@ -42,14 +40,6 @@ export const DesignForgePDF = ({ data }: { data: DesignForgeFormData }) => (
   <GenericPDFDocument data={data} config={designForgePdfConfig} />
 );
 
-export const CustomEngineeringPDF = ({
-  data,
-}: {
-  data: CustomEngineeringFormData;
-}) => <GenericPDFDocument data={data} config={customEngineeringPdfConfig} />;
-
-export const DraftingDigitizationPDF = ({
-  data,
-}: {
-  data: DraftingDigitizationFormData;
-}) => <GenericPDFDocument data={data} config={draftingDigitizationPdfConfig} />;
+export const RdProjectPDF = ({ data }: { data: RdProjectRecord }) => (
+  <GenericPDFDocument data={data} config={rdProjectPdfConfig} />
+);

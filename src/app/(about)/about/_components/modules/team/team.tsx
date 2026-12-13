@@ -23,27 +23,27 @@ const MEMBERS: Member[] = [
   {
     name: "Awe David",
     role: "Technical and Field Lead",
-    image: "/team/awe.jpeg",
+    image: "/team/awe.jpg",
   },
   {
     name: "Kennedy Anyidoho",
     role: "Software Systems Lead",
-    image: "/team/kennedy.JPG",
+    image: "/team/kennedy.jpg",
   },
   {
     name: "Abdul-Baki Sama",
     role: "Modelling and Simulation Associate",
-    image: "/team/baki.jpeg",
+    image: "/team/baki.jpg",
   },
   {
     name: "Kelvin Malize",
     role: "Engineering Design Associate",
-    image: "/team/kelvin.jpeg",
+    image: "/team/kelvin.jpg",
   },
   {
     name: "Nii Teiko",
     role: "Engineering Design Associate",
-    image: "/team/nii.jpeg",
+    image: "/team/nii.jpg",
   },
 ];
 

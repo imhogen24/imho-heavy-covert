@@ -34,7 +34,7 @@ const HeroText = () => {
 
         <div className="flex flex-wrap items-center gap-3 md:gap-4">
           <Button asChild className="w-fit" variant="primary" size="standard">
-            <Link href="/services/custom-engineering">
+            <Link href="/start-project">
               <KanbanIcon size={48} weight="light" /> Start a Project
             </Link>
           </Button>

@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { HandshakeIcon } from "@phosphor-icons/react/dist/ssr/Handshake";
 import { AcademyPartnershipForm } from "../../_components/modules/academy-partnership/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Partner With IMHO GEN Academy",
+};
 
 const AcademyPartnershipPage = () => {
   return (

@@ -6,7 +6,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 const ACTIONS = [
   { label: "Partner With Us", href: "/services/academy-partnership" },
   { label: "Explore a Solution", href: "#portfolio" },
-  { label: "Discuss a Pilot", href: "/services/custom-engineering" },
+  { label: "Discuss a Pilot", href: "/start-project" },
 ];
 
 export function Ambition({ className }: { className?: string }) {

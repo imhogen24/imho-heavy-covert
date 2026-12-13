@@ -5,7 +5,11 @@
 - App code lives in `src/app` using Next.js App Router with route groups like `(home)`, `(services)`, `(shop)`, and `(blog)`.
 - Shared UI lives in `src/components` (e.g., `ui/`, `layout/`, `emails/`, `magicui/`).
 - Utilities, schemas, and config are in `src/lib/` and `src/actions/`.
-- Public assets are under `public/` (images, svg, webp, fonts in `src/app/fonts/`).
+- Public assets are under `public/` (fonts live in `src/app/fonts/`). Every file sits in a folder by purpose; nothing loose in the root:
+  - `brand/` IMHOGEN logos · `partners/` partner logos · `illustrations/` line-art SVGs · `team/` portraits
+  - `home/`, `about/`, `rd/` assets used by one page · `projects/<project>/` renders and photos of a project (e.g. `projects/kamsmet/`)
+  - Names are lowercase kebab-case and describe the content (`team-meeting.png`, not `team2.png`); use `.jpg`, never `.jpeg`/`.JPG`.
+  - Keep large design originals out of the repo; commit web-sized exports (WebP where possible).
 - Config files: `package.json`, `next.config.ts`, `postcss.config.mjs`, `tailwind.config.ts`, `tsconfig.json`.
 
 ## Build, Test, and Development Commands

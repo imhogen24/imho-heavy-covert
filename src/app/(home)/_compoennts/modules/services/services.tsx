@@ -11,6 +11,37 @@ import { CraneTowerIcon } from "@phosphor-icons/react/dist/csr/CraneTower";
 import { CertificateIcon } from "@phosphor-icons/react/dist/csr/Certificate";
 import { CreditCardIcon } from "@phosphor-icons/react/dist/csr/CreditCard";
 import { StampIcon } from "@phosphor-icons/react/dist/csr/Stamp";
+import type { Icon } from "@phosphor-icons/react";
+import Link from "next/link";
+
+type Division = {
+  Icon: Icon;
+  /** Two lines: the heading breaks between them. */
+  title: [string, string];
+  body: string;
+  href: string;
+};
+
+const DIVISIONS: Division[] = [
+  {
+    Icon: LightbulbIcon,
+    title: ["Engineering Design", "& R&D"],
+    body: "Convert industrial problems into engineered solutions through structured design, simulation, and prototyping.",
+    href: "/research-and-development-and-business-improvement",
+  },
+  {
+    Icon: BackpackIcon,
+    title: ["Capability Development", "(IMHO GEN Academy)"],
+    body: "Build engineers who can design, analyze, and produce real systems - not just operate tools.",
+    href: "/imho-academy",
+  },
+  {
+    Icon: CraneTowerIcon,
+    title: ["Industrial Deployment", "& Support"],
+    body: "Fabricate, install, and optimize machines, factories, and production systems for real-world operation.",
+    href: "/tech-and-deployment",
+  },
+];
 
 export function Services({ className }: { className?: string }) {
   return (
@@ -75,69 +106,38 @@ export function Services({ className }: { className?: string }) {
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3">
-          <div className="border-b lg:border-b-0 lg:border-r muted-border min-h-48 md:min-h-64 flex justify-center items-center w-full">
-            <PixelBackground
-              className="w-full h-full"
-              speed={1.5}
-              maxOpacity={0.3}
-              flickerChance={0.1}
-              gridGap={2}
-              color="#ef7d00"
+          {DIVISIONS.map((division, idx) => (
+            <div
+              key={division.href}
+              className={cn(
+                "min-h-48 md:min-h-64 flex justify-center items-center w-full",
+                idx < DIVISIONS.length - 1 &&
+                  "border-b lg:border-b-0 lg:border-r muted-border",
+              )}
             >
-              <div className="p-8 md:p-10 w-full h-full gap-5 flex justify-center flex-col">
-                <LightbulbIcon size={28} weight="thin" />
-                <h2 className="text-xl font-semibold">
-                  Engineering Design <br /> & R&D
-                </h2>
-                <p className="text-muted-foreground">
-                  Convert industrial problems into engineered solutions through
-                  structured design, simulation, and prototyping.
-                </p>
-              </div>
-            </PixelBackground>
-          </div>
-          <div className="border-b lg:border-b-0 lg:border-r muted-border min-h-48 md:min-h-64 flex justify-center items-center w-full">
-            <PixelBackground
-              className="w-full h-full"
-              speed={1.5}
-              maxOpacity={0.3}
-              flickerChance={0.1}
-              gridGap={2}
-              color="#ef7d00"
-            >
-              <div className="p-8 md:p-10 w-full h-full gap-5 flex justify-center flex-col">
-                <BackpackIcon size={28} weight="thin" />
-                <h2 className="text-xl font-semibold">
-                  Capability Development <br /> (IMHO GEN Academy)
-                </h2>
-                <p className="text-muted-foreground">
-                  Build engineers who can design, analyze, and produce real
-                  systems - not just operate tools.
-                </p>
-              </div>
-            </PixelBackground>
-          </div>
-          <div className="min-h-48 md:min-h-64 flex justify-center items-center w-full">
-            <PixelBackground
-              className="w-full h-full"
-              speed={1.5}
-              maxOpacity={0.3}
-              flickerChance={0.1}
-              gridGap={2}
-              color="#ef7d00"
-            >
-              <div className="p-8 md:p-10 w-full h-full gap-5 flex justify-center flex-col">
-                <CraneTowerIcon size={28} weight="thin" />
-                <h2 className="text-xl font-semibold">
-                  Industrial Deployment <br /> & Support
-                </h2>
-                <p className="text-muted-foreground">
-                  Fabricate, install, and optimize machines, factories, and
-                  production systems for real-world operation.
-                </p>
-              </div>
-            </PixelBackground>
-          </div>
+              <Link
+                href={division.href}
+                className="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              >
+                <PixelBackground
+                  className="w-full h-full"
+                  speed={1.5}
+                  maxOpacity={0.3}
+                  flickerChance={0.1}
+                  gridGap={2}
+                  color="#ef7d00"
+                >
+                  <div className="p-8 md:p-10 w-full h-full gap-5 flex justify-center flex-col">
+                    <division.Icon size={28} weight="thin" />
+                    <h2 className="text-xl font-semibold">
+                      {division.title[0]} <br /> {division.title[1]}
+                    </h2>
+                    <p className="text-muted-foreground">{division.body}</p>
+                  </div>
+                </PixelBackground>
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
     </section>

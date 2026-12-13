@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { GoldenEyeIcon } from "@/lib/icons";
 import { CapabilityAssessmentForm } from "../../_components/modules/capability-assessment/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Engineering Design Capability Assessment",
+};
 
 const CapabilityAssessmentPage = () => {
   return (

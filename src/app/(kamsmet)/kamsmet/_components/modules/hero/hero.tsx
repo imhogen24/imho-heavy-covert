@@ -52,7 +52,7 @@ export function Hero({ className }: { className?: string }) {
           above the bottom rule. */}
       <div className="relative isolate overflow-hidden border-b muted-border pt-8 md:pt-12">
         <Image
-          src="/kamsmet/flatbed-hero.webp"
+          src="/projects/kamsmet/flatbed-hero.webp"
           alt="KAMSMET standard flatbed trailer with raised front headboard"
           width={1600}
           height={828}

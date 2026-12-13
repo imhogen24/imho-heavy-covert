@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import React from "react";
 import { SunIcon } from "@/lib/icons";
 import { ImhoGenAcademyForm } from "../../_components/modules/imho-gen-academy/form";
 import ServiceHero from "../../_components/service-hero";
+
+export const metadata: Metadata = {
+  title: "Apply to IMHO GEN Academy",
+};
 
 const ImhoGenAcademyPage = () => {
   return (

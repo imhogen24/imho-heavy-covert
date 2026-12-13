@@ -9,6 +9,7 @@ import {
   draftingDigitizationSubmissions,
   imhogenAcademySubmissions,
   imhogenPartnershipSubmissions,
+  rdProjectSubmissions,
 } from "@/lib/db/schema";
 import { retrySubmission } from "@/lib/notifications/retry";
 
@@ -39,6 +40,7 @@ export async function GET(request: Request) {
     designForgeSubmissions,
     customEngineeringSubmissions,
     draftingDigitizationSubmissions,
+    rdProjectSubmissions,
   ];
 
   for (const table of tables) {

@@ -9,7 +9,6 @@ import {
   SunIcon,
   XIcon,
 } from "./icons";
-import { BlueprintIcon } from "@phosphor-icons/react/dist/ssr/Blueprint";
 import { BookOpenIcon } from "@phosphor-icons/react/dist/ssr/BookOpen";
 import { BookOpenTextIcon } from "@phosphor-icons/react/dist/ssr/BookOpenText";
 import { BuildingsIcon } from "@phosphor-icons/react/dist/ssr/Buildings";
@@ -40,16 +39,11 @@ import {
 export const SERVICE_ROUTES: ServiceRouteProps[] = [
   {
     idx: 1,
-    label: "Custom Engineering",
-    href: "/services/custom-engineering",
+    label: "Engineering Project Intake",
+    href: "/start-project",
   },
   {
     idx: 2,
-    label: "Drafting & Digitization",
-    href: "/services/drafting-digitization",
-  },
-  {
-    idx: 3,
     label: "IMHO GEN Academy",
     href: "/services/imho-gen-academy",
   },
@@ -104,23 +98,23 @@ export const HERO_ICONS: HeroIconProps[] = [
 export const WORK_WITH_US: WorkWithUsProps[] = [
   {
     idx: 0,
-    image: "/sun.svg",
+    image: "/illustrations/sun.svg",
     title: "Custom Engineering & Factory Solutions",
     description:
       "Bring us your product or process brief and we will turn it into a manufacturable system. Define the material, energy, and information going in, the transformation required, and the throughput you need out — we cover machine design, industrial design, prototyping, testing, and complete processing lines.",
     footer:
       "Improve efficiency, safety, reduce cost, overall output and quality",
     cta: "Start an Intake",
-    route: "/services/custom-engineering",
+    route: "/start-project?service=S02,S03",
   },
   {
     idx: 1,
-    image: "/obelisk.svg",
+    image: "/illustrations/obelisk.svg",
     title: "Engineering Drafting & Digitization",
     description:
       "Rely on our drafting team to document your designs through detailed models, engineering drawings, and 3D renderings. Bring us a physical part, legacy 2D drawings, hand sketches, or existing 3D models — for manufacturing, patent filings, presentations, marketing, user manuals, or academic publications.",
     cta: "Start Documentation",
-    route: "/services/drafting-digitization",
+    route: "/start-project?service=S07",
   },
 ];
 
@@ -304,29 +298,29 @@ export const MARQUEE: MarqueeProps[] = [
   },
   {
     id: 12,
-    image: "/logos/amsha-africa.png",
-    imageLight: "/logos/amsha-africa.png",
+    image: "/partners/amsha-africa.png",
+    imageLight: "/partners/amsha-africa.png",
     ImageWidth: 549,
     ImageHeight: 263,
   },
   {
     id: 13,
-    image: "/logos/kamsmet.png",
-    imageLight: "/logos/kamsmet.png",
+    image: "/partners/kamsmet.png",
+    imageLight: "/partners/kamsmet.png",
     ImageWidth: 600,
     ImageHeight: 110,
   },
   {
     id: 14,
-    image: "/logos/simcha.png",
-    imageLight: "/logos/simcha.png",
+    image: "/partners/simcha.png",
+    imageLight: "/partners/simcha.png",
     ImageWidth: 600,
     ImageHeight: 540,
   },
   {
     id: 15,
-    image: "/logos/womens-haven-africa.png",
-    imageLight: "/logos/womens-haven-africa.png",
+    image: "/partners/womens-haven-africa.png",
+    imageLight: "/partners/womens-haven-africa.png",
     ImageWidth: 457,
     ImageHeight: 392,
   },
@@ -396,14 +390,10 @@ export const SDG_GOALS: SdgProps[] = [
  */
 const SERVICE_DETAILS = new Map(
   Object.entries({
-    "/services/custom-engineering": {
+    "/start-project": {
       description:
-        "Master intake for custom product design and factory/process systems.",
+        "One form for all 8 engineering services, single or combined.",
       icon: FactoryIcon,
-    },
-    "/services/drafting-digitization": {
-      description: "CAD models, fabrication drawings, and 3D renderings.",
-      icon: BlueprintIcon,
     },
     "/services/imho-gen-academy": {
       description: "Engineering design capability training & development.",

@@ -32,11 +32,10 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Our service offerings"
         items={SERVICES_LINKS}
-        columns={3}
       />
     ),
     childItems: SERVICES_LINKS,
-    segments: ["/services"],
+    segments: ["/services", "/start-project"],
   },
   {
     name: "Divisions",
@@ -44,7 +43,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Access to core engineering engines"
         items={DIVISIONS_LINKS}
-        columns={3}
       />
     ),
     childItems: DIVISIONS_LINKS,
@@ -61,7 +59,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="For capability development"
         items={ACADEMY_LINKS}
-        columns={3}
       />
     ),
     childItems: ACADEMY_LINKS,
@@ -73,7 +70,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Institutional trust & cooperation"
         items={COMPANY_LINKS}
-        columns={3}
       />
     ),
     childItems: COMPANY_LINKS,
@@ -85,7 +81,6 @@ export const navItems: MegaNavItem[] = [
       <NavDropdownPanel
         heading="Operational layer accounts"
         items={PORTALS_LINKS}
-        columns={3}
       />
     ),
     childItems: PORTALS_LINKS,
@@ -123,7 +118,7 @@ export const Navbar = () => {
           <div>
             <Link href="/">
               <Image
-                src="/logos/nav-logo.png"
+                src="/brand/logo-nav.png"
                 alt="Logo"
                 width={100}
                 height={24}
@@ -194,7 +189,7 @@ export const Navbar = () => {
               variant="default"
               className="h-[42px] w-auto px-5 text-white"
             >
-              <Link href="/services/custom-engineering">Start a Project</Link>
+              <Link href="/start-project">Start a Project</Link>
             </Button>
           </div>
 

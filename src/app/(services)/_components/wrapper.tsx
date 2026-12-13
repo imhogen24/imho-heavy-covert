@@ -21,11 +21,14 @@ import {
   Keyboard,
   RefreshCcw,
   Handshake,
+  type LucideIcon,
 } from "lucide-react";
 
 interface FORM_SECTION_PROPS extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   label?: string;
+  /** Overrides the icon looked up from `label`. */
+  icon?: LucideIcon;
 }
 
 const iconMap = new Map(
@@ -86,10 +89,12 @@ const iconMap = new Map(
 export function FormSection({
   children,
   label,
+  icon,
   className,
   ...props
 }: FORM_SECTION_PROPS) {
-  const IconComponent = label ? iconMap.get(label.toLowerCase()) : null;
+  const IconComponent =
+    icon ?? (label ? iconMap.get(label.toLowerCase()) : null);
 
   return (
     <div className={cn("space-y-8", className)} {...props}>

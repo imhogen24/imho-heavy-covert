@@ -58,7 +58,7 @@ export default async function Page({
 
         <div className="flex flex-row justify-center items-center gap-2">
           <Image
-            src={"/logos/footer-logo.png"}
+            src={"/brand/logo-footer.png"}
             height={20}
             width={20}
             alt="image"
