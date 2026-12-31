@@ -432,8 +432,9 @@ export const DIVISIONS_LINKS: NavItemChildren = [
 export const ACADEMY_LINKS: NavItemChildren = [
   {
     title: "IMHO GEN Academy",
-    description: "The full programme: structure, process, outcomes, and proof.",
-    href: "/imho-academy",
+    description:
+      "Stage-gated workspace and verified portfolios for student engineering projects.",
+    href: "/academy",
     icon: GraduationCapIcon,
   },
   {

@@ -62,7 +62,7 @@ export const navItems: MegaNavItem[] = [
       />
     ),
     childItems: ACADEMY_LINKS,
-    segments: ["/imho-academy", "/services/imho-gen-academy"],
+    segments: ["/academy", "/services/imho-gen-academy"],
   },
   {
     name: "Company",

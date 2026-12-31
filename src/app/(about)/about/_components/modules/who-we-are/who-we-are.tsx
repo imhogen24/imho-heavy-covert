@@ -13,7 +13,7 @@ const PRACTICE_AREAS = [
   {
     title: "IMHO Academy",
     body: "Structured learning that turns students, graduates, and teams into capable engineering designers.",
-    href: "/imho-academy",
+    href: "/academy",
   },
   {
     title: "Technology & Industrial Deployment",
