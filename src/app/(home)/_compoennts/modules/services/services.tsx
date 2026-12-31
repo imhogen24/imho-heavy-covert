@@ -33,7 +33,7 @@ const DIVISIONS: Division[] = [
     Icon: BackpackIcon,
     title: ["Capability Development", "(IMHO GEN Academy)"],
     body: "Build engineers who can design, analyze, and produce real systems - not just operate tools.",
-    href: "/imho-academy",
+    href: "/academy",
   },
   {
     Icon: CraneTowerIcon,

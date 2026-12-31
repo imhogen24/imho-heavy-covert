@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["@phosphor-icons/react"],
   },
 
+  // The Academy pitch page moved from /imho-academy to /academy.
   // The Tier 1 and Tier 3 intakes were merged into the unified project
   // intake; old links land on it with the matching services ticked.
   async redirects() {
@@ -17,6 +18,11 @@ const nextConfig: NextConfig = {
       {
         source: "/services/drafting-digitization",
         destination: "/start-project?service=S07",
+        permanent: true,
+      },
+      {
+        source: "/imho-academy",
+        destination: "/academy",
         permanent: true,
       },
     ];
